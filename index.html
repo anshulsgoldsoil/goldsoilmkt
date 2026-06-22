@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GoldSoil — The Land-Targeting Playbook</title>
+<title>GoldSoil — The Acquisition Playbook</title>
 <style>
   :root{
     --green:#173f26; --forest:#2D5A3D; --moss:#4a7256; --gold:#C4A22F; --dgold:#A8901F; --lgold:#e3c651;
@@ -13,8 +13,6 @@
   html{scroll-behavior:smooth;}
   body{font-family:"Helvetica Neue",Arial,sans-serif; color:var(--ink); background:var(--paper); font-size:15px; line-height:1.5;}
   .serif{font-family:Georgia,"Times New Roman",serif;}
-
-  /* layout */
   .shell{display:grid; grid-template-columns:268px 1fr; min-height:100vh;}
   .side{background:var(--green); color:var(--cream); padding:26px 0 40px; position:sticky; top:0; height:100vh; overflow-y:auto;}
   .side .brand{padding:0 24px 18px; border-bottom:1px solid rgba(245,240,225,.16); margin-bottom:14px;}
@@ -26,20 +24,16 @@
   .nav a .nn{font-family:Georgia,serif; font-size:12px; color:var(--gold); min-width:20px; font-weight:bold;}
   .nav a.on .nn{color:var(--lgold);}
   .nav .grp{font-size:10px; letter-spacing:1.2px; text-transform:uppercase; color:rgba(245,240,225,.4); padding:16px 24px 5px;}
-
   .main{padding:0; position:relative; overflow-x:hidden;}
   .sec{display:none; padding:46px 56px 90px; max-width:1000px; animation:fade .45s ease;}
   .sec.on{display:block;}
   @keyframes fade{from{opacity:0; transform:translateY(10px);} to{opacity:1; transform:none;}}
   @media (prefers-reduced-motion:reduce){ .sec.on{animation:none;} * {scroll-behavior:auto;} }
-
   .eyebrow{font-size:11px; letter-spacing:2.5px; text-transform:uppercase; color:var(--dgold); font-weight:bold;}
   h1.t{font-family:Georgia,serif; font-size:38px; line-height:1.1; color:var(--green); margin:10px 0 14px; font-weight:bold; letter-spacing:-.5px;}
   .thesis{font-family:Georgia,serif; font-size:19px; font-style:italic; color:var(--forest); line-height:1.5; max-width:680px; border-left:3px solid var(--gold); padding-left:16px; margin-bottom:30px;}
-
   .viz{background:#fff; border:1px solid var(--line); border-radius:10px; padding:30px; margin:28px 0; box-shadow:0 2px 18px var(--shadow); position:relative;}
   .viz .cap{font-size:12px; color:var(--mut); text-align:center; margin-top:14px; font-style:italic;}
-
   .lede{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:26px;}
   .blk h3{font-family:Georgia,serif; color:var(--green); font-size:16px; margin-bottom:6px; display:flex; gap:8px; align-items:center;}
   .blk h3::before{content:""; width:8px; height:8px; background:var(--gold); border-radius:50%; flex:none;}
@@ -59,8 +53,6 @@
     .sec{padding:28px 20px 70px;}
     h1.t{font-size:28px;} .viz{padding:18px;}
   }
-
-  /* controls inside vizzes */
   .toggle{display:inline-flex; border:1px solid var(--line); border-radius:7px; overflow:hidden; margin:0 auto 8px; }
   .toggle button{border:none; background:#fff; padding:8px 18px; font-size:13px; font-weight:bold; cursor:pointer; color:var(--mut); border-right:1px solid var(--line); font-family:inherit;}
   .toggle button:last-child{border-right:none;}
@@ -69,20 +61,41 @@
   .btn{background:var(--gold); color:var(--green); border:none; padding:9px 18px; border-radius:7px; font-weight:bold; font-size:13px; cursor:pointer; font-family:inherit;}
   .btn:hover{background:var(--lgold);}
   input[type=range]{width:100%; accent-color:var(--gold);}
-
   .pager{display:flex; justify-content:space-between; margin-top:36px; padding-top:22px; border-top:1px solid var(--line);}
   .pager button{background:#fff; border:1px solid var(--line); border-radius:7px; padding:10px 18px; font-size:13px; cursor:pointer; color:var(--forest); font-weight:bold; font-family:inherit;}
   .pager button:hover:not(:disabled){border-color:var(--gold); color:var(--green);}
   .pager button:disabled{opacity:.35; cursor:default;}
-
-  /* misc visual bits */
-  .pill{display:inline-block; font-size:11px; font-weight:bold; padding:3px 9px; border-radius:11px; letter-spacing:.4px;}
   .kpi{font-family:Georgia,serif; font-weight:bold;}
   svg{display:block; max-width:100%; height:auto; margin:0 auto;}
-  .tierout{font-family:Georgia,serif; font-size:15px; color:var(--green); text-align:center; margin-top:10px;}
-  .tierout b{font-size:22px; color:var(--dgold);}
-  .topo{position:absolute; inset:0; opacity:.05; pointer-events:none; z-index:0;}
   .hero-wrap{position:relative;}
+  .def{background:#eef3ef; border:1px solid #d6e2d8; border-radius:8px; padding:14px 16px; margin:6px 0 4px;}
+  .def .l{font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:var(--forest); font-weight:bold; margin-bottom:4px;}
+  .def p{font-size:14px; color:#28332b; line-height:1.55;}
+  .def b{color:var(--green);}
+  .flag{background:#fbeede; border:1px solid #e6c98f; border-left:4px solid #C4A22F; border-radius:8px; padding:13px 16px; margin:12px 0 4px;}
+  .flag .l{font-size:10px; letter-spacing:1.5px; text-transform:uppercase; color:#9a6a14; font-weight:bold; margin-bottom:4px;}
+  .flag p{font-size:14px; color:#5a3d12; line-height:1.55;}
+  .flag b{color:#7a4f10;}
+  .rawrow{margin:14px 0 4px; display:flex; flex-wrap:wrap; align-items:center; gap:6px;}
+  .rawrow .lab{font-size:10px; letter-spacing:1.2px; text-transform:uppercase; color:var(--mut); font-weight:bold; margin-right:4px;}
+  .dchip{display:inline-flex; gap:6px; align-items:center; background:#fff; border:1px solid var(--line); border-left:3px solid var(--forest); border-radius:6px; padding:5px 10px; font-size:12.5px; color:var(--ink);}
+  .dchip .src{color:var(--mut); font-size:11px;}
+  .formula{background:#0f2a1a; color:#dfe7e0; border-radius:9px; padding:14px 16px; font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace; font-size:12.5px; line-height:1.85; margin:14px 0; overflow-x:auto; white-space:pre;}
+  .formula .v{color:var(--lgold);} .formula .c{color:#7f9d88;} .formula .o{color:#e3c651; font-weight:bold;}
+  .fchips{margin:12px 0 2px;}
+  .fchip{display:inline-block; background:#f6f2e6; border:1px solid var(--line); border-left:3px solid var(--gold); border-radius:5px; padding:5px 10px; margin:0 6px 6px 0; font-size:12px; color:var(--green);}
+  .fchip b{font-family:Georgia,serif;}
+  .tblwrap{overflow-x:auto; margin:8px 0;}
+  table.ref{width:100%; border-collapse:collapse; font-size:13px;}
+  table.ref th{background:var(--green); color:var(--cream); text-align:left; padding:9px 11px; font-family:Georgia,serif; font-size:12px; letter-spacing:.3px; font-weight:bold;}
+  table.ref td{padding:9px 11px; border-bottom:1px solid var(--line); vertical-align:top; color:#34352d; line-height:1.5;}
+  table.ref tr:nth-child(even) td{background:#f7f3ea;}
+  table.ref tr.hl td{background:#fbeede;}
+  table.ref code{background:#eceadf; padding:1px 5px; border-radius:4px; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:12px; color:var(--green); white-space:nowrap;}
+  table.ref .nm{font-family:Georgia,serif; color:var(--green); font-weight:bold;}
+  .bdg{display:inline-block; font-size:9.5px; font-weight:bold; padding:2px 8px; border-radius:10px; letter-spacing:.6px; text-transform:uppercase; white-space:nowrap;}
+  .bdg.act{background:#dceede; color:#1C5E36;} .bdg.park{background:#ecebe4; color:#7a7a7a;} .bdg.ret{background:#f6e0db; color:#9a2417;} .bdg.need{background:#fde7cf; color:#9a6a14;} .bdg.adv{background:#e8e3d2; color:#6e5e1f;}
+  .grpband{font-family:Georgia,serif; color:var(--dgold); font-size:13px; font-weight:bold; letter-spacing:.5px; text-transform:uppercase;}
 </style>
 </head>
 <body>
@@ -90,52 +103,48 @@
   <aside class="side">
     <div class="brand">
       <div class="logo">GOLDSOIL</div>
-      <div class="tag">The Land-Targeting Playbook · how we pick counties</div>
+      <div class="tag">The Acquisition Playbook · how we rank counties to buy</div>
     </div>
-    <div class="grp">The mental model</div>
     <nav class="nav" id="nav">
+      <div class="grp">The mental model</div>
       <a data-s="0" class="on"><span class="nn">01</span> The whole game</a>
       <a data-s="1"><span class="nn">02</span> The two jobs</a>
       <a data-s="2"><span class="nn">03</span> The acre band</a>
-      <div class="grp">Reading a county</div>
-      <a data-s="3"><span class="nn">04</span> Demand</a>
-      <a data-s="4"><span class="nn">05</span> Size</a>
-      <a data-s="5"><span class="nn">06</span> The exit</a>
-      <a data-s="6"><span class="nn">07</span> The engine</a>
-      <div class="grp">The frameworks</div>
-      <a data-s="7"><span class="nn">08</span> The Heat Ladder</a>
-      <a data-s="8"><span class="nn">09</span> The Campaign Score</a>
-      <a data-s="9"><span class="nn">10</span> Building a campaign</a>
-      <a data-s="10"><span class="nn">11</span> The data we feed it</a>
+      <a data-s="3"><span class="nn">04</span> The demand engine</a>
+      <div class="grp">The four pillars</div>
+      <a data-s="4"><span class="nn">05</span> The four pillars</a>
+      <a data-s="5"><span class="nn">06</span> Pending → the zone</a>
+      <a data-s="6"><span class="nn">07</span> Liquidity</a>
+      <a data-s="7"><span class="nn">08</span> Bite</a>
+      <a data-s="8"><span class="nn">09</span> Exit</a>
+      <div class="grp">The engine</div>
+      <a data-s="9"><span class="nn">10</span> The size gate</a>
+      <a data-s="10"><span class="nn">11</span> The score &amp; tiers</a>
+      <a data-s="11"><span class="nn">12</span> Tuning per state</a>
+      <div class="grp">The reference</div>
+      <a data-s="12"><span class="nn">13</span> The raw data</a>
+      <a data-s="13"><span class="nn">14</span> Floors &amp; ceilings</a>
     </nav>
   </aside>
-
   <main class="main" id="main">
-
-  <!-- ============ 01 ============ -->
+  <!-- 01 -->
   <section class="sec on">
     <div class="eyebrow">Fundamental 01</div>
     <h1 class="t">The whole game</h1>
     <div class="thesis">We buy rural land cheap and resell it for more. The edge is getting into a county <em>early</em> — before the crowd — while making sure we can still sell what we buy.</div>
     <div class="viz hero-wrap">
       <svg viewBox="0 0 720 300" role="img" aria-label="River feeds the pond; the river rises first, the pond catches up later">
-        <defs>
-          <linearGradient id="water" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4a7256"/><stop offset="1" stop-color="#2D5A3D"/></linearGradient>
-        </defs>
-        <!-- river -->
+        <defs><linearGradient id="water" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#4a7256"/><stop offset="1" stop-color="#2D5A3D"/></linearGradient></defs>
         <path d="M40,40 C140,55 150,120 250,140 C340,158 360,200 470,215" fill="none" stroke="url(#water)" stroke-width="14" stroke-linecap="round" opacity=".9"/>
         <circle cx="40" cy="40" r="9" fill="#C4A22F"/>
         <text x="56" y="36" font-size="13" font-family="Georgia" font-weight="bold" fill="#173f26">The ENGINE</text>
         <text x="56" y="52" font-size="11" fill="#6f7268">jobs · factory · data center · roads</text>
         <text x="150" y="108" font-size="12" font-style="italic" fill="#4a7256" font-family="Georgia">the river of demand…</text>
-        <!-- pond -->
         <ellipse cx="560" cy="225" rx="120" ry="56" fill="url(#water)"/>
         <ellipse cx="560" cy="225" rx="120" ry="56" fill="none" stroke="#C4A22F" stroke-width="2" opacity=".5"/>
         <text x="560" y="222" font-size="14" font-family="Georgia" font-weight="bold" fill="#F5F0E1" text-anchor="middle">The POND</text>
         <text x="560" y="240" font-size="11" fill="#e9e2cd" text-anchor="middle">live listings + sales</text>
-        <!-- fish -->
         <g fill="#F5F0E1" opacity=".85"><circle cx="510" cy="215" r="4"/><circle cx="600" cy="232" r="4"/><circle cx="555" cy="245" r="4"/><circle cx="585" cy="210" r="4"/></g>
-        <!-- lag arrow -->
         <path d="M250,175 C300,250 380,265 440,250" fill="none" stroke="#A8901F" stroke-width="2" stroke-dasharray="5 5"/>
         <text x="300" y="285" font-size="12" fill="#A8901F" font-weight="bold">river rises first — pond fills months later</text>
       </svg>
@@ -144,43 +153,39 @@
     <div class="lede">
       <div class="blk"><h3>Why early wins</h3><p>Once a county gets crowded, sellers get flooded with offers, prices get bid up, and the margin disappears. Early means cheap land and little competition. Watching the <em>river</em> lets us paddle up before other wholesalers even see the fish.</p></div>
       <div class="blk"><h3>The catch that keeps us honest</h3><p>Being early is worthless if we can't <em>sell</em> what we buy. Early in a dead market just freezes our cash. So we chase two things at once: get in early <em>and</em> make sure there's an exit.</p></div>
-      <div class="decision"><div class="l">The decision it drives</div><p>Find counties where the <b>river is flowing</b> (demand is coming), the <b>pond isn't crowded</b> yet, <b>and we could sell our catch</b>. Everything else is just how we measure those three.</p></div>
+      <div class="decision"><div class="l">The decision it drives</div><p>Find counties where the <b>pond isn't crowded</b> yet and we <b>could still sell our catch</b> — that's the half the four pillars actually measure. The <b>river</b> (why demand is coming) we read separately, by hand; the score itself works off the pond.</p></div>
     </div>
     <div class="pager"><button disabled>← Prev</button><button onclick="go(1)">Next: The two jobs →</button></div>
   </section>
 
-  <!-- ============ 02 ============ -->
+  <!-- 02 -->
   <section class="sec">
     <div class="eyebrow">Fundamental 02</div>
     <h1 class="t">The two jobs</h1>
     <div class="thesis">Our business has two jobs — buying right <em>and</em> being able to sell. Most wholesalers only think about the first, and that's exactly where they get hurt.</div>
     <div class="viz">
-      <svg viewBox="0 0 720 270" role="img" aria-label="Buy-side and sell-side pull in opposite directions; the sweet spot is in the middle">
-        <!-- seesaw -->
+      <svg viewBox="0 0 720 270" role="img" aria-label="Buy-side and sell-side pull in opposite directions">
         <line x1="60" y1="170" x2="660" y2="120" stroke="#2D5A3D" stroke-width="4" stroke-linecap="round"/>
         <polygon points="360,150 340,210 380,210" fill="#A8901F"/>
-        <!-- buy side -->
         <g><rect x="70" y="120" width="180" height="62" rx="8" fill="#173f26"/>
         <text x="160" y="146" font-size="14" font-family="Georgia" font-weight="bold" fill="#C4A22F" text-anchor="middle">JOB 1 · BUY</text>
         <text x="160" y="166" font-size="11" fill="#e9e2cd" text-anchor="middle">early · cheap · uncrowded</text></g>
-        <!-- sell side -->
         <g><rect x="470" y="60" width="180" height="62" rx="8" fill="#9a6a14"/>
         <text x="560" y="86" font-size="14" font-family="Georgia" font-weight="bold" fill="#fff" text-anchor="middle">JOB 2 · SELL</text>
         <text x="560" y="106" font-size="11" fill="#fbeed0" text-anchor="middle">fast exit · real buyers</text></g>
-        <!-- tension labels -->
         <text x="360" y="248" font-size="12.5" fill="#173f26" text-anchor="middle" font-family="Georgia" font-style="italic">the two pull apart — easy-to-buy-cheap and easy-to-sell-fast rarely live in the same county</text>
       </svg>
       <div class="cap">We don't make a dime when we buy — only when we sell. So both jobs have to win.</div>
     </div>
     <div class="lede">
       <div class="blk"><h3>They ask different questions</h3><p><b>Buy-side:</b> "Is demand coming, and is this county still uncrowded?" — that's being <em>early</em>. <b>Sell-side:</b> "If I own this, can I get rid of it fast, at a fair price?" — that's the <em>exit</em>. Same county, two report cards.</p></div>
-      <div class="blk"><h3>The tug-of-war</h3><p>The best counties to <em>buy</em> (early, nobody there) often have <em>slow exits today</em>, because demand hasn't fully arrived. The fastest exits are usually <em>already crowded</em>. We want early enough to be cheap, but with <em>enough</em> exit to not get stuck.</p></div>
-      <div class="decision"><div class="l">The decision it drives</div><p>Judge every county on <b>both</b> scorecards, and only move where both are at least acceptable. When they disagree, <b>the exit wins the argument</b> — a deal you can't sell isn't a deal.</p></div>
+      <div class="blk"><h3>The tug-of-war</h3><p>The best counties to <em>buy</em> often have <em>slow exits today</em>, because demand hasn't fully arrived. The fastest exits are usually <em>already crowded</em>. We want early enough to be cheap, but with <em>enough</em> exit to not get stuck.</p></div>
+      <div class="decision"><div class="l">The decision it drives</div><p>Judge every county on <b>both</b> scorecards. The four pillars carry both jobs at once: crowding + bite read the buy, liquidity + exit read the sell.</p></div>
     </div>
     <div class="pager"><button onclick="go(0)">← Prev</button><button onclick="go(2)">Next: The acre band →</button></div>
   </section>
 
-  <!-- ============ 03 ============ -->
+  <!-- 03 -->
   <section class="sec">
     <div class="eyebrow">Fundamental 03 · the foundation</div>
     <h1 class="t">The acre band</h1>
@@ -191,72 +196,19 @@
       <div class="cap" id="bandCap">McCormick County, SC — 67% of its parcels are tiny sub-1-acre lots. The blended view makes the whole county look slow.</div>
     </div>
     <div class="lede">
-      <div class="blk"><h3>The trap</h3><p>A county stuffed with tiny HOA lots looks overstocked and dead on average — so you skip it. But the 5–40 acre land we actually trade might be selling fine. And since some counties are 67% tiny lots and others 14%, comparing blended numbers is unfair — it bends the whole ranking.</p></div>
-      <div class="blk"><h3>The fix</h3><p>Pick <em>our</em> band first, then measure everything inside it — and only it. Same ruler, every county. Our SC data showed <b>5–40 acres holds price (~90% of list)</b> while 60–100 gets discounted to ~82%. So the product is 5–40.</p></div>
-      <div class="decision"><div class="l">The decision it drives</div><p>Lock the band before judging anything. Then "Newberry is frozen" becomes the real instruction: <b>"Newberry's small lots move, its big tracts are dead."</b> One county can be a buy in 5–20 acres and a skip in 40–100.</p></div>
+      <div class="blk"><h3>The trap</h3><p>A county stuffed with tiny HOA lots looks overstocked and dead on average — so you skip it. But the land we actually trade might be selling fine. And since some counties are 67% tiny lots and others 14%, comparing blended numbers is unfair — it bends the whole ranking.</p></div>
+      <div class="blk"><h3>The fix</h3><p>Pick <em>our</em> band first, then measure everything inside it — and only it. Same ruler, every county. <b>Three of the four pillars plus the gate</b> sum only the bands inside the product window. The one exception is <b>Exit (DOM)</b>, which the pull gives county-wide — see chapter 09.</p></div>
+      <div class="decision"><div class="l">The decision it drives</div><p>Lock the band before judging anything. The band is set <em>per state</em> from that state's own data (see Tuning) — it is the foundation the four pillars stand on.</p></div>
     </div>
-    <div class="pager"><button onclick="go(1)">← Prev</button><button onclick="go(3)">Next: Demand →</button></div>
+    <div class="pager"><button onclick="go(1)">← Prev</button><button onclick="go(3)">Next: The demand engine →</button></div>
   </section>
 
-  <!-- ============ 04 ============ -->
+  <!-- 04 -->
   <section class="sec">
-    <div class="eyebrow">Fundamental 04 · reading a county</div>
-    <h1 class="t">Demand — are people buying?</h1>
-    <div class="thesis">Are the fish biting here, and biting harder than before? Pendings are the freshest signal, and the sold-pace staircase tells us the direction.</div>
-    <div class="viz">
-      <div class="center"><div class="toggle" id="momToggle"><button data-v="up" class="on">A heating county</button><button data-v="down">A cooling county</button></div></div>
-      <div id="momViz"></div>
-      <div class="cap" id="momCap">Sold pace (a single-pull stand-in for momentum): compare the recent monthly sales rate against the older average. Rising steps = heating up.</div>
-    </div>
-    <div class="lede">
-      <div class="blk"><h3>Pendings lead</h3><p>A pending is a deal happening <em>right now</em> — it looks forward. A closed sale looks backward. <b>Bite rate</b> = pendings ÷ active listings = how fast available land is getting snapped up. We fold pending into volume so small, jumpy counts don't fool us.</p></div>
-      <div class="blk"><h3>Don't trust tiny ponds</h3><p>Under ~10 pendings, the ratio goes haywire — 1 listing and 2 pendings reads "200% bite," which is noise, not heat. Below that line we lean on other signals and the courthouse instead.</p></div>
-      <div class="decision"><div class="l">The decision it drives</div><p>Demand tells us whether there <b>are</b> buyers (so our land sells later) and whether demand is <b>rising</b> (so we're early, not late).</p></div>
-    </div>
-    <div class="pager"><button onclick="go(2)">← Prev</button><button onclick="go(4)">Next: Size →</button></div>
-  </section>
-
-  <!-- ============ 05 ============ -->
-  <section class="sec">
-    <div class="eyebrow">Fundamental 05 · reading a county</div>
-    <h1 class="t">Size — how hard can we fish it?</h1>
-    <div class="thesis">A pond's size is how much land sells there per year. It sets the playbook and a hard cap, so we never overfish our own market.</div>
-    <div class="viz">
-      <div class="center" style="margin-bottom:8px;"><span style="font-size:13px;color:var(--mut);">Drag to set a county's <b>annual sold</b> (5–40 acres):</span></div>
-      <input type="range" id="tierRange" min="1" max="120" value="40">
-      <div id="tierViz" style="margin-top:14px;"></div>
-    </div>
-    <div class="lede">
-      <div class="blk"><h3>Depth tier (A–F)</h3><p>Set by annual sold — the <em>honest</em> number, since for-sale can be faked by dead listings. <b>A</b> 60+ (open water, full machine) · <b>B</b> 30–60 · <b>C</b> 12–30 (belt rules) · <b>D</b> 5–12 (reactive) · <b>F</b> under 5 (dry).</p></div>
-      <div class="blk"><h3>Position cap = 10% of sold</h3><p>The most listings we hold at once. Own too many vs. what sells and <em>we become the market</em> — our own listings compete and we cut prices to move them. It's really a <b>selling</b> rule, protecting Job 2.</p></div>
-      <div class="decision"><div class="l">The decision it drives</div><p>How aggressive to be — how many parcels, which playbook — without overfishing. And we <b>rank, never gate</b>: a small pond stays on the list and auto-promotes the day it fills up.</p></div>
-    </div>
-    <div class="pager"><button onclick="go(3)">← Prev</button><button onclick="go(5)">Next: The exit →</button></div>
-  </section>
-
-  <!-- ============ 06 ============ -->
-  <section class="sec">
-    <div class="eyebrow">Fundamental 06 · reading a county</div>
-    <h1 class="t">The exit — can we sell it back?</h1>
-    <div class="thesis">The sell-side scorecard. The dial that traps people: a county can look hot on demand but be slow to actually close — and only the exit dials reveal it.</div>
-    <div class="viz">
-      <div class="center"><button class="btn" id="trapBtn">Reveal the trap →</button></div>
-      <div id="trapViz" style="margin-top:18px;"></div>
-      <div class="cap">Two counties. One looks great on bite rate. Only one actually lets you out.</div>
-    </div>
-    <div class="lede">
-      <div class="blk"><h3>The four exit dials</h3><p><b>Months of supply</b> & <b>median DOM</b> = how fast a buyer shows up. <b>Sold-to-list</b> = the price you'll actually get. <b>Turnover</b> (sold ÷ parcels) = how much real demand backs the exit — it counts every sale, even off-market.</p></div>
-      <div class="blk"><h3>Interested ≠ closing</h3><p>High bite means buyers are <em>interested</em>. Turnover and DOM tell you deals are <em>actually closing</em>. For a business that must sell, the exit dials are the more honest test — they catch the trap the demand dial hides.</p></div>
-      <div class="decision"><div class="l">The decision it drives</div><p>The exit dials are our <b>safety net</b>. Before buying, they tell us we can get out — fast, at a fair price, into real demand. When demand and exit disagree, exit wins.</p></div>
-    </div>
-    <div class="pager"><button onclick="go(4)">← Prev</button><button onclick="go(6)">Next: The engine →</button></div>
-  </section>
-
-  <!-- ============ 07 ============ -->
-  <section class="sec">
-    <div class="eyebrow">Fundamental 07 · reading a county</div>
-    <h1 class="t">The engine — why demand rises</h1>
-    <div class="thesis">Every other dial measures what's happening. The engine tells us <em>why</em> — and it's the reason we can be early when competitors can't.</div>
+    <div class="eyebrow">Fundamental 04 · outside the score</div>
+    <h1 class="t">The demand engine — why demand rises</h1>
+    <div class="thesis">The pillars measure what's happening. The engine tells us <em>why</em> — and it's the reason we can be early when competitors can't. It sits <em>outside</em> the score: hand research, not a data pull.</div>
+    <div class="flag"><div class="l">⚑ Not one of the four pillars</div><p>The demand engine is <b>not pulled, computed, or weighted</b> in the county score — none of the four pillars read it. It lives <b>outside the engine</b>: hand research, plus the separate national growth-pocket scan (building permits, IRS migration, BLS employment). The only river-like signal inside <em>this</em> dataset is <b>momentum, and that's parked at 0%</b>. Treat this chapter as the <em>why</em> behind a county — the score itself never sees it.</p></div>
     <div class="viz">
       <svg viewBox="0 0 720 250" role="img" aria-label="Engine milestones lead the land rush by quarters">
         <line x1="60" y1="90" x2="660" y2="90" stroke="#e0dcce" stroke-width="3"/>
@@ -266,7 +218,6 @@
           <g><circle cx="480" cy="90" r="11" fill="#C4A22F" stroke="#A8901F" stroke-width="2"/><text x="480" y="64">Steel up</text><text x="480" y="118" font-size="10.5" font-weight="normal" fill="#6f7268" font-family="Helvetica">building</text></g>
           <g><circle cx="640" cy="90" r="13" fill="#173f26" stroke="#C4A22F" stroke-width="2.5"/><text x="640" y="60">Hiring</text><text x="640" y="118" font-size="10.5" font-weight="normal" fill="#173f26" font-family="Helvetica">paychecks!</text></g>
         </g>
-        <!-- pond lag -->
         <path d="M120,150 C300,150 360,185 540,188 C580,189 620,186 650,182" fill="none" stroke="#2D5A3D" stroke-width="10" stroke-linecap="round" opacity=".85"/>
         <text x="120" y="172" font-size="11" fill="#4a7256" font-style="italic" font-family="Georgia">land demand lags behind…</text>
         <text x="430" y="225" font-size="13" fill="#A8901F" font-weight="bold" text-anchor="middle" font-family="Georgia">the closer to paychecks, the more real the demand</text>
@@ -275,118 +226,379 @@
     </div>
     <div class="lede">
       <div class="blk"><h3>Real vs. froth</h3><p>Hot activity with <em>no engine</em> is froth — a crowd churning, no lasting reason, can vanish. Hot activity <em>with</em> a real engine has a reason to keep coming. The engine is the test of whether heat will <b>last</b>.</p></div>
-      <div class="blk"><h3>It's local, and it's work</h3><p>The demand concentrates in the <em>sub-pond</em> near the catalyst, not county-wide. And unlike the other dials, the engine takes <b>research</b>, not a data pull — which is exactly why competitors skip it.</p></div>
-      <div class="decision"><div class="l">The decision it drives</div><p>Whether a rising county has a durable future or will fizzle. It's how we're early <b>on purpose</b> — the part of this skill competitors don't do.</p></div>
+      <div class="blk"><h3>It's local, and it's work</h3><p>The demand concentrates in the <em>sub-pond</em> near the catalyst, not county-wide. And unlike the four pillars, the engine takes <b>research</b>, not a data pull — which is exactly why competitors skip it.</p></div>
+      <div class="decision"><div class="l">The decision it drives</div><p>The pillars rank what the data already shows; the engine is how we decide whether a quiet, early county has a durable future — a judgment we apply by hand <b>after</b> the score, never an input inside it.</p></div>
     </div>
-    <div class="pager"><button onclick="go(5)">← Prev</button><button onclick="go(7)">Next: The Heat Ladder →</button></div>
+    <div class="pager"><button onclick="go(2)">← Prev</button><button onclick="go(4)">Next: The four pillars →</button></div>
   </section>
-
-  <!-- ============ 08 ============ -->
+  <!-- 05 four pillars -->
   <section class="sec">
-    <div class="eyebrow">Fundamental 08 · the framework</div>
-    <h1 class="t">The Heat Ladder</h1>
-    <div class="thesis">A map of every county by temperature. The big idea flips the instinct: hotness tells you where to <em>sell</em>, not where to buy.</div>
+    <div class="eyebrow">Fundamental 05 · the score</div>
+    <h1 class="t">The four pillars</h1>
+    <div class="thesis">Every playable county earns <em>one</em> number, built from four dials. Each measures a different thing; each is weighted by how much it matters to a wholesale buy — and the buy carries most of the weight.</div>
     <div class="viz">
-      <div id="ladderViz"></div>
-      <div class="cap">Inventory flows UP the ladder (list into the hot, crowded counties). Buy-dollars flow DOWN it (mail the cooler, uncrowded counties where you're early). Hover a rung.</div>
-    </div>
-    <div class="lede">
-      <div class="blk"><h3>Why hot = sell</h3><p>A hot county has fast sales, high demand, and <em>everyone already knows it</em> — the crowd is bidding sellers up. Great place to <em>list</em> (buyers paying full price), terrible place to <em>mail</em> (no margin left). You'd be buying at the top.</p></div>
-      <div class="blk"><h3>Two lists, one map</h3><p>The top (Blazing/Hot) is your <b>sell list</b> — where inventory goes. The middle/bottom (Warm/Cool/Cold) is your <b>buy list</b>. Frozen, you skip. The engine is the tiebreaker that turns a Warm county into a real buy window.</p></div>
-      <div class="decision"><div class="l">The decision it drives</div><p>The strategy filter — for every county, <b>what game do I play: sell, buy, or skip?</b> It hands the buy-eligible ones to the Campaign Score to rank.</p></div>
-    </div>
-    <div class="pager"><button onclick="go(6)">← Prev</button><button onclick="go(8)">Next: The Campaign Score →</button></div>
-  </section>
-
-  <!-- ============ 09 ============ -->
-  <section class="sec">
-    <div class="eyebrow">Fundamental 09 · the framework</div>
-    <h1 class="t">The Campaign Score</h1>
-    <div class="thesis">The ladder says which game to play. The score ranks the buy-eligible counties so you know who to mail first, and how hard.</div>
-    <div class="viz">
-      <svg viewBox="0 0 720 290" role="img" aria-label="Funnel: all counties filtered by the ladder, then ranked by the score">
-        <!-- funnel stages -->
-        <g font-family="Georgia" text-anchor="middle">
-          <polygon points="60,30 660,30 560,90 160,90" fill="#e9e2cd" stroke="#A8901F" stroke-width="1.5"/>
-          <text x="360" y="66" font-size="14" font-weight="bold" fill="#173f26">All 46 counties</text>
-          <polygon points="160,110 560,110 480,170 240,170" fill="#dcc97f" stroke="#A8901F" stroke-width="1.5"/>
-          <text x="360" y="146" font-size="13" font-weight="bold" fill="#173f26">Heat Ladder removes sell-side &amp; skip</text>
-          <polygon points="240,190 480,190 430,250 290,250" fill="#C4A22F" stroke="#A8901F" stroke-width="1.5"/>
-          <text x="360" y="218" font-size="13" font-weight="bold" fill="#173f26">Buy universe, scored</text>
-          <text x="360" y="236" font-size="10.5" font-weight="normal" fill="#3a3b34" font-family="Helvetica">engine + size + exit + liquidity</text>
-        </g>
-        <text x="360" y="278" font-size="13" fill="#173f26" font-weight="bold" font-family="Georgia">→ a ranked to-do list: mail #1 first</text>
+      <svg viewBox="0 0 680 150" role="img" aria-label="The four score weights, momentum parked at zero">
+        <text x="40" y="26" font-family="Georgia" font-size="14" font-weight="bold" fill="#173f26">One score = four weighted dials</text>
+        <rect x="40" y="42" width="300" height="48" fill="#2D5A3D"/><rect x="340" y="42" width="150" height="48" fill="#4a7256"/><rect x="490" y="42" width="90" height="48" fill="#C4A22F"/><rect x="580" y="42" width="60" height="48" fill="#A8901F"/>
+        <text x="190" y="64" text-anchor="middle" fill="#fff" font-family="Georgia" font-weight="bold" font-size="14">Pending → zone</text><text x="190" y="82" text-anchor="middle" fill="#e9e2cd" font-size="12">50%</text>
+        <text x="415" y="64" text-anchor="middle" fill="#fff" font-family="Georgia" font-weight="bold" font-size="13">Liquidity</text><text x="415" y="82" text-anchor="middle" fill="#e9e2cd" font-size="12">25%</text>
+        <text x="535" y="65" text-anchor="middle" fill="#173f26" font-family="Georgia" font-weight="bold" font-size="12">Bite</text><text x="535" y="82" text-anchor="middle" fill="#173f26" font-size="11">15%</text>
+        <text x="610" y="65" text-anchor="middle" fill="#fff" font-family="Georgia" font-weight="bold" font-size="12">Exit</text><text x="610" y="82" text-anchor="middle" fill="#fff" font-size="11">10%</text>
+        <rect x="40" y="106" width="186" height="30" rx="4" fill="#efeee9" stroke="#cbcbcb" stroke-dasharray="4 3"/>
+        <text x="133" y="125" text-anchor="middle" fill="#8a8a8a" font-size="12" font-weight="bold">Momentum · 0% · the 5th pillar</text>
+        <text x="238" y="125" font-size="12" fill="#6f7268" font-style="italic">parked — awaiting the non-overlapping sold pull</text>
       </svg>
-      <div class="cap">Ladder filters (which game), score ranks (which first). They stack.</div>
+      <div class="formula"><span class="c">// the one number every playable county gets</span>
+score <span class="o">=</span> <span class="v">0.50</span>·zone <span class="o">+</span> <span class="v">0.25</span>·liquidity <span class="o">+</span> <span class="v">0.15</span>·bite <span class="o">+</span> <span class="v">0.10</span>·exit   <span class="c">( + 0.00·momentum, parked )</span>
+<span class="c">// each pillar is fed in as a 0-100 percentile (zone is 0-100 off its curve)</span></div>
+      <div class="cap">Half the score is "the right amount of crowded." Liquidity — can we get out — is a quarter. Bite and exit fill the rest. Momentum sits at zero, parked until we can measure it honestly.</div>
     </div>
     <div class="lede">
-      <div class="blk"><h3>Strategy vs. tactics</h3><p>The <b>ladder</b> is slow-moving strategy, driven by the engine (the river). The <b>score</b> is live tactics, refreshed every pull (the pond). The score is about <em>allocation</em> — where to point the budget first — not timing.</p></div>
-      <div class="blk"><h3>When they disagree, that's signal</h3><p>Ladder says "Warm buy-window" but score is low today → the river's there, pond hasn't filled — the <em>early</em> case, exactly where you want to be. High demand but ladder says "Blazing" → that's <em>why</em> it's sell-side. Ladder holds the permission; score sets the order.</p></div>
-      <div class="decision"><div class="l">The decision it drives</div><p>Turns "counties we're allowed to buy" into "the exact order to attack them, and how hard." The final to-do list.</p></div>
+      <div class="blk"><h3>One number, four questions</h3><p><b>Pending → zone:</b> is the county the <em>right amount</em> of crowded? <b>Liquidity:</b> does land actually move here? <b>Bite:</b> are buyers biting right now? <b>Exit:</b> how fast does a listing close? Each pillar gets its own chapter next — definition, raw data, and exact formula.</p></div>
+      <div class="blk"><h3>Weighted for the buy</h3><p>We earn on the <em>buy</em>, so crowding is half the score. Liquidity is a quarter because a county we can't exit is a trap at any price. Bite and exit are smaller, supporting reads. <b>Momentum — the future 5th pillar — is parked at 0%</b>: a single snapshot can't measure acceleration honestly (see chapter 11 for the data it needs).</p></div>
+      <div class="decision"><div class="l">The decision it drives</div><p>The four pillars <b>are</b> the engine. Everything after this — the gate, the blend, the tiers, the tuning — is just how we compute, clean, and weight these four.</p></div>
     </div>
-    <div class="pager"><button onclick="go(7)">← Prev</button><button onclick="go(9)">Next: Building a campaign →</button></div>
+    <div class="pager"><button onclick="go(3)">← Prev</button><button onclick="go(5)">Next: Pending → the zone →</button></div>
   </section>
 
-  <!-- ============ 10 ============ -->
+  <!-- 06 pillar 1 pending/zone -->
   <section class="sec">
-    <div class="eyebrow">Fundamental 10</div>
-    <h1 class="t">Building a campaign</h1>
-    <div class="thesis">All the pieces become one repeatable process — the exact thing we run for any state.</div>
+    <div class="eyebrow">Fundamental 06 · pillar one · 50%</div>
+    <h1 class="t">Pending → the optimal zone</h1>
+    <div class="thesis">For the <em>buy</em>, the best county isn't the busiest — it's the one with a little competition but no feeding frenzy. We score crowding on a hump: peak just left of center, both ends bad.</div>
+    <div class="def"><div class="l">Definition — plain English</div><p><b>Pending</b> = listings under contract right now: buyers who've committed but haven't closed. <b>Saturation</b> = how many pendings the county carries <em>per 1,000 parcels</em> — a <b>rate</b>, not a count, so a 12,000-parcel county and a 6,000-parcel one compare fairly. The <b>zone score</b> rewards the uncrowded-but-alive middle and punishes both extremes.</p></div>
+    <div class="rawrow"><span class="lab">Raw data it uses</span>
+      <span class="dchip">Pending <span class="src">· per band · pull</span></span>
+      <span class="dchip">Parcels <span class="src">· per band · parcel file</span></span>
+    </div>
+    <div class="formula"><span class="c">// summed over the product band only (see The acre band)</span>
+saturation <span class="o">=</span> <span class="v">1000</span> × pending ÷ parcels                  <span class="c">// pendings per 1,000 parcels - size-neutral</span>
+satpct     <span class="o">=</span> percentile(saturation) across the playable middle   <span class="c">// 0-100</span>
+zone       <span class="o">=</span> <span class="v">100</span> × exp( −(satpct − <span class="v">30</span>)² ÷ (2 × <span class="v">20</span>²) )      <span class="c">// the hump: peak 30, width 20</span>
+label      <span class="o">=</span> crowded if satpct ≥ <span class="v">68</span> · quiet if satpct ≤ <span class="v">12</span> · else optimal</div>
     <div class="viz">
-      <div id="flowViz"></div>
-      <div class="cap">One run produces <b>two</b> things: a buy campaign (where to mail) and a disposition plan (where to list). People forget the second.</div>
+      <div class="center" style="margin-bottom:8px;font-size:12px;color:var(--mut);">Drag a county along the crowding scale</div>
+      <div class="center"><input type="range" id="zoneRange" min="0" max="100" value="30" style="max-width:440px;"></div>
+      <div id="zoneViz"></div>
+      <div class="cap">The curve peaks around the 30th percentile of saturation: alive enough to prove an exit, quiet enough to still buy cheap. This is the <em>only</em> pillar that is not "more is better."</div>
+    </div>
+    <div class="fchips">
+      <span class="fchip"><b>peak</b> = 30th pct · per-state tunable</span>
+      <span class="fchip"><b>width (σ)</b> = 20 · per-state tunable</span>
+      <span class="fchip"><b>crowded</b> label ≥ 68th pct</span>
+      <span class="fchip"><b>quiet</b> label ≤ 12th pct</span>
     </div>
     <div class="lede">
-      <div class="blk"><h3>The discipline that keeps us safe</h3><p>Rank everything (never blacklist), never bet big on one snapshot, <b>pilot before you scale</b>, let the exit veto a pretty demand number, and confirm with deeds before real spend. That's the line between a system and a gamble.</p></div>
-      <div class="blk"><h3>Why this beats the field</h3><p>Competitors blast mail at "hot markets" with old data — but those are the <em>sell-side</em>, crowded counties with no margin. We mail the early, uncrowded counties with a <em>real engine</em>, sized to the pond, exit pre-checked. Same effort, emptier battlefield.</p></div>
-      <div class="decision"><div class="l">The decision it drives</div><p>A campaign that's defensible end to end — and one Art can run for any state by repeating these steps.</p></div>
+      <div class="blk"><h3>Count lies, rate tells the truth</h3><p>Sullivan County, NY shows ~32 pending on 11,900 parcels — a thin rate, <em>uncrowded</em>. Warren County shows ~30 pending on 6,700 parcels — a fat rate, <em>packed</em>. Same headcount, opposite tier. We always score the rate, never the raw count.</p></div>
+      <div class="blk"><h3>Both ends are traps</h3><p><b>Too quiet</b> and nothing proves anyone is buying — cash freezes. <b>Too crowded</b> and every seller already has five offers — margin's gone. The money lives in the middle, tilted toward the quiet side, which is why the peak sits at 30, left of center.</p></div>
+      <div class="decision"><div class="l">The decision it drives</div><p>This is the heaviest pillar at <b>50%</b>. Rank counties by how close they sit to the optimal crowding — that single read is half the whole score.</p></div>
     </div>
-    <div class="pager"><button onclick="go(8)">← Prev</button><button onclick="go(10)">Next: The data →</button></div>
+    <div class="pager"><button onclick="go(4)">← Prev</button><button onclick="go(6)">Next: Liquidity →</button></div>
   </section>
 
-  <!-- ============ 11 ============ -->
+  <!-- 07 pillar 2 liquidity -->
   <section class="sec">
-    <div class="eyebrow">Fundamental 11</div>
-    <h1 class="t">The data we feed it</h1>
-    <div class="thesis">We only <em>collect</em> a handful of things. The tool computes the rest. Three layers turn raw numbers into a decision.</div>
+    <div class="eyebrow">Fundamental 07 · pillar two · 25%</div>
+    <h1 class="t">Liquidity — does land actually move?</h1>
+    <div class="thesis">Owning is easy; selling is the job. Liquidity asks whether this county actually turns land over — in raw volume <em>and</em> as a share of its stock.</div>
+    <div class="def"><div class="l">Definition — plain English</div><p><b>Liquidity</b> = how readily the product band sells, measured two ways. <b>Sold volume</b> = how many parcels closed in the trailing 12 months. <b>Turnover</b> = what share of <em>all</em> the band's parcels that represents. We average the two percentile ranks, so neither big counties (high volume) nor tiny counties (high turnover) win automatically.</p></div>
+    <div class="rawrow"><span class="lab">Raw data it uses</span>
+      <span class="dchip">Total Sold 12mo <span class="src">· per band · pull</span></span>
+      <span class="dchip">Parcels <span class="src">· per band · parcel file</span></span>
+    </div>
+    <div class="formula"><span class="c">// summed over the product band only</span>
+turnover  <span class="o">=</span> <span class="v">100</span> × sold_12mo ÷ parcels                          <span class="c">// % of the band's parcels that sold in a year</span>
+liquidity <span class="o">=</span> mean( percentile(sold_12mo) , percentile(turnover) )    <span class="c">// average of two ranks, across the middle</span></div>
     <div class="viz">
-      <div id="dataViz"></div>
-      <div class="cap">Collect 7 raw inputs → the tool computes the dials → the dials drive the decisions. You gather a little; the machine does the math.</div>
+      <svg viewBox="0 0 680 200" role="img" aria-label="Volume favors big counties, turnover favors small; we average the two ranks">
+        <text x="340" y="26" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold" fill="#173f26">Two ways to read "it sells" — we use both</text>
+        <text x="170" y="56" text-anchor="middle" font-family="Georgia" font-size="13" fill="#173f26" font-weight="bold">Big county · 12,000 parcels</text>
+        <rect x="70" y="70" width="200" height="22" rx="4" fill="#2D5A3D"/><text x="170" y="86" text-anchor="middle" font-size="11" fill="#fff">Sold/yr 240 — high volume</text>
+        <rect x="70" y="98" width="46" height="22" rx="4" fill="#C4A22F"/><text x="124" y="114" font-size="11" fill="#6f7268">Turnover 2.0% — low</text>
+        <text x="510" y="56" text-anchor="middle" font-family="Georgia" font-size="13" fill="#173f26" font-weight="bold">Small county · 2,000 parcels</text>
+        <rect x="410" y="70" width="70" height="22" rx="4" fill="#2D5A3D"/><text x="488" y="86" font-size="11" fill="#6f7268">Sold/yr 90 — lower</text>
+        <rect x="410" y="98" width="200" height="22" rx="4" fill="#C4A22F"/><text x="510" y="114" text-anchor="middle" font-size="11" fill="#173f26">Turnover 4.5% — high</text>
+        <line x1="70" y1="146" x2="610" y2="146" stroke="#e0dcce" stroke-width="1.5"/>
+        <text x="340" y="176" text-anchor="middle" font-size="12.5" font-family="Georgia" fill="#173f26">Average the two percentile ranks — neither size wins for free.</text>
+      </svg>
+      <div class="cap">Sold volume rewards busy counties; turnover rewards counties that move a big share of what they have. The mean of the two ranks balances them.</div>
+    </div>
+    <div class="fchips"><span class="fchip">no absolute floor — pure percentile within the middle</span></div>
+    <div class="lede">
+      <div class="blk"><h3>Two views, one dial</h3><p>Volume alone would hand every win to the biggest counties; turnover alone would crown tiny ones where three sales look like a frenzy. Averaging the percentile of each keeps both honest — a real market is busy <em>and</em> turns its stock.</p></div>
+      <div class="blk"><h3>Why it's a quarter</h3><p>Liquidity is second only to crowding, at <b>25%</b>. A county can be perfectly priced and uncrowded, but if land doesn't actually trade there, our cash sits — and Job 2 (sell) never closes. Liquidity protects the exit before we even buy.</p></div>
+      <div class="decision"><div class="l">The decision it drives</div><p>Confirms the pond is real water, not a puddle — that what we buy can be sold back into genuine, repeating demand.</p></div>
+    </div>
+    <div class="pager"><button onclick="go(5)">← Prev</button><button onclick="go(7)">Next: Bite →</button></div>
+  </section>
+
+  <!-- 08 pillar 3 bite -->
+  <section class="sec">
+    <div class="eyebrow">Fundamental 08 · pillar three · 15%</div>
+    <h1 class="t">Bite — are buyers biting now?</h1>
+    <div class="thesis">Demand <em>pressure</em>: of the land that's listed, how much has already gone under contract. A high bite says buyers are snapping up what comes available — but it lies easily on thin counties.</div>
+    <div class="def"><div class="l">Definition — plain English</div><p><b>Bite</b> = pendings divided by active listings — the share of for-sale land already under contract. Because a county with a handful of listings can post a wild bite on pure noise (1 listing, 2 pendings reads "200%"), we <b>shrink</b> thin counties toward the middle's typical bite until they have enough listings to earn their own number.</p></div>
+    <div class="rawrow"><span class="lab">Raw data it uses</span>
+      <span class="dchip">Pending <span class="src">· per band · pull</span></span>
+      <span class="dchip">For Sale <span class="src">· per band · pull</span></span>
+    </div>
+    <div class="formula"><span class="c">// summed over the product band; median_* are the playable middle's medians</span>
+raw_bite <span class="o">=</span> min( <span class="v">1</span> , pending ÷ for_sale )                         <span class="c">// capped at 100%</span>
+trust    <span class="o">=</span> for_sale ÷ ( for_sale + median_for_sale )            <span class="c">// 0-1, grows with listing count</span>
+adj_bite <span class="o">=</span> median_bite + trust × ( raw_bite − median_bite )     <span class="c">// pull thin counties toward median</span>
+bitepct  <span class="o">=</span> percentile(adj_bite) across the middle</div>
+    <div class="viz">
+      <div class="center"><button class="btn" id="trapBtn">Reveal the trap →</button></div>
+      <div id="trapViz" style="margin-top:18px;"></div>
+      <div class="cap">Two counties. One looks great on bite. Only one actually lets you out — which is exactly why bite is only 15% and liquidity + exit exist.</div>
+    </div>
+    <div class="fchips">
+      <span class="fchip"><b>cap</b> = 1.0 (100%)</span>
+      <span class="fchip"><b>trust shrink</b> = for_sale ÷ (for_sale + median_for_sale)</span>
     </div>
     <div class="lede">
-      <div class="blk"><h3>Two rules that make data trustworthy</h3><p><b>Per band</b> — every listing number tagged by acre size (one blended county number is useless). <b>Same way, every time</b> — one ruler, so numbers compare across counties and pulls.</p></div>
-      <div class="blk"><h3>What we don't have yet</h3><p>We're on <em>one snapshot</em> — a still photo, not a movie, so no momentum-over-time yet (that needs saved pulls). The engine is mapped for some counties. The deepest edge — deeds, competitor saturation, our own deal outcomes — is still ahead.</p></div>
-      <div class="decision"><div class="l">The decision it drives</div><p>Nail seven inputs, per band, on a cadence, and the whole machine runs on top. This is the one-page spec we hand Art.</p></div>
+      <div class="blk"><h3>Interested isn't closing</h3><p>A high bite means buyers are <em>interested</em> — pendings stacking against thin supply. But interest is not a closed sale; a county can show a hot bite and still be slow to actually transfer deeds. That gap is the trap the reveal above shows.</p></div>
+      <div class="blk"><h3>Why only 15%</h3><p>Bite is a forward-looking hint, but a fragile one: a couple of stale pendings or a handful of listings can swing it. The trust-shrink keeps thin counties from faking heat, and the small <b>15%</b> weight means bite <em>informs</em> the score without leading it.</p></div>
+      <div class="decision"><div class="l">The decision it drives</div><p>Tells us whether buyers are biting <em>right now</em> — a near-term pressure read that supports the crowding picture, shrunk so noise can't run the show.</p></div>
     </div>
-    <div class="pager"><button onclick="go(9)">← Prev</button><button onclick="go(0)">↺ Back to the start</button></div>
+    <div class="pager"><button onclick="go(6)">← Prev</button><button onclick="go(8)">Next: Exit →</button></div>
+  </section>
+
+  <!-- 09 pillar 4 exit -->
+  <section class="sec">
+    <div class="eyebrow">Fundamental 09 · pillar four · 10%</div>
+    <h1 class="t">Exit — how fast does a sale close?</h1>
+    <div class="thesis">Our smallest dial, but a real one: once a listing goes up, how long until a buyer shows up. Slow exits freeze cash — fast exits are the difference between a flip and a hold.</div>
+    <div class="def"><div class="l">Definition — plain English</div><p><b>Exit</b> = the county's <b>median days on market to a buyer</b> — how long a typical listing sits before it goes under contract. Fewer days = a faster, safer exit. We flip the sign so "fast" scores high, then rank it against the middle.</p></div>
+    <div class="flag"><div class="l">⚑ Data gap — DOM is not per-band</div><p>Exit is the <b>only pillar that isn't band-filtered.</b> The pull carries <b>Median DOM at the county level only</b> — there is no per-band DOM column — so this dial reads the whole county's days-on-market, mixing tiny HOA lots in with our product. <b>To make Exit band-consistent we need Median DOM broken out by acre band</b> (a pull / data ask for Art), the same way For Sale, Pending, and Sold already are.</p></div>
+    <div class="rawrow"><span class="lab">Raw data it uses</span>
+      <span class="dchip">Median DOM to Buyer <span class="src">· county-level · pull</span></span>
+    </div>
+    <div class="formula">exit <span class="o">=</span> percentile( −median_dom ) across the middle      <span class="c">// negate days so fewer days ranks higher</span></div>
+    <div class="viz">
+      <svg viewBox="0 0 680 190" role="img" aria-label="Fewer days on market scores higher">
+        <text x="340" y="28" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold" fill="#173f26">Fewer days on market = faster exit = higher score</text>
+        <text x="60" y="68" font-size="12" fill="#173f26" font-weight="bold" font-family="Georgia">Fast county</text>
+        <rect x="60" y="78" width="120" height="26" rx="5" fill="#1C5E36"/><text x="192" y="96" font-size="12" fill="#173f26">45 days → high exit score</text>
+        <text x="60" y="134" font-size="12" fill="#8a1c12" font-weight="bold" font-family="Georgia">Slow county</text>
+        <rect x="60" y="144" width="380" height="26" rx="5" fill="#DD8A77"/><text x="452" y="162" font-size="12" fill="#8a1c12">140 days → low exit score</text>
+      </svg>
+      <div class="cap">DOM is the cleanest exit read available on a single pull. We invert it (fewer days is better) and percentile-rank it within the playable middle.</div>
+    </div>
+    <div class="fchips">
+      <span class="fchip"><b>no-data</b> → county parked if median DOM is missing</span>
+      <span class="fchip" style="border-left-color:#9a6a14;"><b>needs:</b> per-band DOM (today it's county-level)</span>
+      <span class="fchip">sold-to-list <b>not yet available</b> — the pull carries no prices</span>
+    </div>
+    <div class="lede">
+      <div class="blk"><h3>The honest gap</h3><p>The <em>best</em> exit read would pair DOM with sold-to-list price (how much of asking you actually get). Our current pull has <b>no prices</b>, so DOM stands in alone for now. That's a known limitation, logged — not a hidden assumption.</p></div>
+      <div class="blk"><h3>Why only 10%</h3><p>Exit gets the smallest weight, <b>10%</b>, for two reasons: liquidity already captures much of "does it sell," and a single-snapshot median DOM is coarse. It stays small until we add price and a time series to make it sharper.</p></div>
+      <div class="decision"><div class="l">The decision it drives</div><p>A final speed check on the exit — how long our money is likely to sit between buy and sell — kept light because it's partly redundant and partly coarse today.</p></div>
+    </div>
+    <div class="pager"><button onclick="go(7)">← Prev</button><button onclick="go(9)">Next: The size gate →</button></div>
+  </section>
+  <!-- 10 size gate -->
+  <section class="sec">
+    <div class="eyebrow">Fundamental 10 · the engine</div>
+    <h1 class="t">The size gate</h1>
+    <div class="thesis">Before we score anyone, we throw back two kinds of county we can't use: the <em>giants</em> we can't move the needle in, and the <em>empties</em> that prove nothing. What's left — the playable middle — gets regraded against itself.</div>
+    <div class="def"><div class="l">Definition — plain English</div><p>The gate runs <b>first</b>, splitting every county into four buckets. <b>Too big</b> (dark red): the most-pending counties plus the named metro cores — already crowded and too large for us to matter. <b>Dead</b> (grey): fewer than five pendings — no proof a single buyer exists. <b>No-data</b> (grey): missing DOM or parcels. <b>The playable middle</b>: everyone else — and that's the only group we score.</p></div>
+    <div class="rawrow"><span class="lab">Raw data it uses</span>
+      <span class="dchip">Pending <span class="src">· count · pull</span></span>
+      <span class="dchip">Median DOM <span class="src">· pull</span></span>
+      <span class="dchip">Parcels <span class="src">· parcel file</span></span>
+      <span class="dchip">Metro cores <span class="src">· per-state list</span></span>
+    </div>
+    <div class="formula"><span class="c">// the gate, in order</span>
+TOO BIG   if county in top <span class="v">gate_pct</span> by <span class="o">pending count</span>  OR  county in metro_cores
+DEAD      if pending &lt; <span class="v">5</span>
+NO-DATA   if median_dom missing OR parcels missing
+MIDDLE    everyone else  → <span class="o">all four pillar percentiles recompute on the MIDDLE only</span></div>
+    <div class="def"><div class="l">How the too-big cut is computed</div><p>Metro cores are a fixed per-state list. The <b>pending cut is a rank cut</b>, not a fixed threshold: rank every county by pending count, high to low, and remove the top slice — and how many that is scales with the state.</p></div>
+    <div class="formula">n_cut   <span class="o">=</span> ceil( N_counties × <span class="v">gate_pct</span> )                <span class="c">// how many counties to remove</span>
+too_big <span class="o">=</span> the n_cut highest by <span class="o">pending count</span>   <span class="o">∪</span>   every county in metro_cores
+        <span class="c">// rank cut: the cutoff pending value falls out, it isn't set; ties split by rank</span></div>
+    <div class="decision" style="margin-top:6px;"><div class="l">Worked example · New York · gate_pct .15</div><p>62 counties × .15 = 9.3 → <b>ceil = 10 counties cut</b>. The 10th-ranked county had 33 pending, so the line landed near 33 — but that 33 was never typed in, it's just where the top-10 boundary fell. Because it's a rank cut, ties split by position: Orange (rank 10) gated, Suffolk (rank 11) kept. A hotter or cooler state lands on a completely different pending number from the same .15.</p></div>
+    <div class="viz">
+      <div class="center"><div class="toggle" id="gateToggle"><button class="on" data-v="raw">Raw state</button><button data-v="gated">After the gate</button></div></div>
+      <div id="gateViz"></div>
+      <div class="cap" id="gateCap">Every county in the state, lined up by how many buyers are pending. Watch what we remove — and what happens to the survivors.</div>
+    </div>
+    <div class="fchips">
+      <span class="fchip"><b>dead</b> = pending &lt; 5</span>
+      <span class="fchip"><b>too big</b> = top <b>gate_pct</b> by pending (rank cut → ties can split) OR metro core</span>
+      <span class="fchip"><b>no-data</b> = missing DOM or parcels</span>
+    </div>
+    <div class="lede">
+      <div class="blk"><h3>Two ends we skip</h3><p><b>Giants</b> are already crowded and too big for our position size to matter; metro cores are institutional turf. <b>Empties</b> with under five pendings haven't proven demand and make the saturation rate pure noise. Both get thrown back before scoring.</p></div>
+      <div class="blk"><h3>Regrade on the survivors</h3><p>The quiet trick: once giants and empties are gone, every percentile <em>recomputes on the middle</em>. "Average crowding," "top liquidity" — all measured against the counties we can actually play, never the whole raw state. The gate re-centers the field so the tiers describe real options.</p></div>
+      <div class="decision"><div class="l">The decision it drives</div><p>Gate first, grade second. Every score and tier in this engine is relative to the <b>playable middle</b> — never the raw state with its giants and ghost towns mixed in.</p></div>
+    </div>
+    <div class="pager"><button onclick="go(8)">← Prev</button><button onclick="go(10)">Next: The score &amp; tiers →</button></div>
+  </section>
+
+  <!-- 11 score & tiers -->
+  <section class="sec">
+    <div class="eyebrow">Fundamental 11 · the engine</div>
+    <h1 class="t">The score &amp; the tiers</h1>
+    <div class="thesis">Apply the four weights to the playable middle, blend into one number, then cut the field into four tiers by rank. Tier 1 is where we mail first.</div>
+    <div class="def"><div class="l">Definition — plain English</div><p>Each surviving county's four pillars are percentiles within the middle (zone is its 0-100 curve value). We blend them by the weights, then <b>rank</b> the middle by the blended score and slice it into four tiers — top 20%, next 30%, next 30%, bottom 20%. A <b>thin flag</b> marks any county sitting in the bottom fifth by sold volume, where the numbers rest on few transactions.</p></div>
+    <div class="flag"><div class="l">⚑ The 5th pillar (future) — Momentum</div><p>Momentum is the planned <b>5th pillar</b>: is the county's sold pace <em>accelerating</em>? It sits at <b>0% weight today</b> because we can't measure it honestly on one snapshot. <b>What it needs:</b> sold counts at clean, <b>non-overlapping</b> trailing windows — 3-month, 6-month, 1-year, and 2-year — pulled as distinct periods (today's pull only has overlapping pace columns, which can't show acceleration). The 2-year reach lets us cancel seasonality by comparing a period to the same period a year earlier. When that pull lands, momentum takes a weight and the other four rebalance.</p></div>
+    <div class="formula">score <span class="o">=</span> <span class="v">0.50</span>·zone <span class="o">+</span> <span class="v">0.25</span>·liquidity <span class="o">+</span> <span class="v">0.15</span>·bite <span class="o">+</span> <span class="v">0.10</span>·exit   <span class="c">( + 0.00·momentum )</span>
+tiers <span class="o">=</span> by score rank within the middle:  top <span class="v">20%</span> → T1 · next <span class="v">30%</span> → T2 · next <span class="v">30%</span> → T3 · bottom <span class="v">20%</span> → T4
+thin  <span class="o">=</span> bottom <span class="v">20%</span> of the middle by sold_12mo   <span class="c">// low-confidence flag, not a tier</span></div>
+    <div class="viz">
+      <svg viewBox="0 0 680 96" role="img" aria-label="The four tiers, cut by score rank">
+        <text x="40" y="18" font-family="Georgia" font-size="13" font-weight="bold" fill="#173f26">The playable middle — cut by score rank into four tiers (20 / 30 / 30 / 20%)</text>
+        <g font-family="Georgia">
+          <rect x="40" y="32" width="141" height="48" rx="7" fill="#1C5E36"/><text x="110" y="52" text-anchor="middle" fill="#fff" font-weight="bold" font-size="15">Tier 1</text><text x="110" y="69" text-anchor="middle" fill="#e9e2cd" font-size="10.5" font-family="Helvetica">top 20% · mail first</text>
+          <rect x="193" y="32" width="141" height="48" rx="7" fill="#5DA873"/><text x="263" y="52" text-anchor="middle" fill="#16331f" font-weight="bold" font-size="15">Tier 2</text><text x="263" y="69" text-anchor="middle" fill="#16331f" font-size="10.5" font-family="Helvetica">next 30% · work it</text>
+          <rect x="346" y="32" width="141" height="48" rx="7" fill="#E6BC42"/><text x="416" y="52" text-anchor="middle" fill="#3a2f08" font-weight="bold" font-size="15">Tier 3</text><text x="416" y="69" text-anchor="middle" fill="#3a2f08" font-size="10.5" font-family="Helvetica">next 30% · selective</text>
+          <rect x="499" y="32" width="141" height="48" rx="7" fill="#DD8A77"/><text x="569" y="52" text-anchor="middle" fill="#4a1a10" font-weight="bold" font-size="15">Tier 4</text><text x="569" y="69" text-anchor="middle" fill="#4a1a10" font-size="10.5" font-family="Helvetica">bottom 20% · edge</text>
+        </g>
+      </svg>
+      <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:14px;">
+        <div style="font-size:10px;letter-spacing:1.2px;text-transform:uppercase;color:var(--mut);font-weight:bold;margin-bottom:9px;">The rest of the map — set aside by the gate</div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
+          <span style="display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#34352d;"><span style="width:16px;height:16px;border-radius:4px;background:#8B1A1A;display:inline-block;"></span> Too big — gated (top pending / metro core)</span>
+          <span style="display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#34352d;"><span style="width:16px;height:16px;border-radius:4px;background:#cbcbcb;display:inline-block;"></span> Dead / no-data — gated, not scored</span>
+        </div>
+      </div>
+      <div class="cap">The map's <b>fill colour is the tier</b> — that's the whole colour scheme. Gated counties (too-big red, dead/no-data grey) are set aside before scoring.</div>
+    </div>
+    <div class="lede">
+      <div class="blk"><h3>Percentiles, then weights</h3><p>Every pillar is converted to a rank inside the middle before blending, so a county is always measured against its real peers — the other playable counties in the same state and pull, not some national constant.</p></div>
+      <div class="blk"><h3>What the four tiers mean</h3><p><b>20 / 30 / 30 / 20</b> by score rank: the <b>top fifth</b> (Tier 1) is the mail-first list, the next <b>30%</b> (Tier 2) is worth working, the next <b>30%</b> (Tier 3) is selective, and the bottom <b>fifth</b> (Tier 4) sits at the edge of what's playable. The cut is <em>relative</em> — Tier 1 always means "the best fifth of <em>this</em> state's playable middle," never a fixed score — so the colours are comparable inside a state, not across states.</p></div>
+      <div class="decision"><div class="l">The decision it drives</div><p>One blended, wholesale-weighted score, cut into four tiers by rank, with thin counties flagged. <b>Tier 1 is the mail-first list.</b></p></div>
+    </div>
+    <div class="pager"><button onclick="go(9)">← Prev</button><button onclick="go(11)">Next: Tuning per state →</button></div>
+  </section>
+
+  <!-- 13 tuning -->
+  <section class="sec">
+    <div class="eyebrow">Fundamental 12 · the engine</div>
+    <h1 class="t">Tuning per state</h1>
+    <div class="thesis">The engine is the same everywhere; the settings are not. The product band, the gate %, and what counts as a "giant" change state by state — each read from that state's own data before a run.</div>
+    <div class="def"><div class="l">Definition — plain English</div><p>Four knobs are set per state before a run: the <b>product band</b> (chosen from the state's own turnover), the <b>gate %</b> (how many giants to remove), the <b>peak &amp; width</b> of the zone hump (default 30/20, moved only if a state's spread clearly calls for it), and the <b>metro cores</b> (named counties to exclude).</p></div>
+    <div class="viz">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px;">
+        <div style="background:#f6f2e6;border-radius:8px;border-left:3px solid #2D5A3D;padding:10px 12px;"><div style="font-family:Georgia;font-weight:bold;color:#173f26;font-size:13px;">Band</div><div style="font-size:11.5px;color:#3a3b34;margin-top:3px;">from the state's own turnover. SC mid-bands · IL 1–10 ac</div></div>
+        <div style="background:#f6f2e6;border-radius:8px;border-left:3px solid #4a7256;padding:10px 12px;"><div style="font-family:Georgia;font-weight:bold;color:#173f26;font-size:13px;">Gate %</div><div style="font-size:11.5px;color:#3a3b34;margin-top:3px;">share of giants to throw back. SC .15 · TX/AL .20</div></div>
+        <div style="background:#f6f2e6;border-radius:8px;border-left:3px solid #C4A22F;padding:10px 12px;"><div style="font-family:Georgia;font-weight:bold;color:#173f26;font-size:13px;">Peak &amp; width</div><div style="font-size:11.5px;color:#3a3b34;margin-top:3px;">where the hump sits, how forgiving. default 30 / 20</div></div>
+        <div style="background:#f6f2e6;border-radius:8px;border-left:3px solid #A8901F;padding:10px 12px;"><div style="font-family:Georgia;font-weight:bold;color:#173f26;font-size:13px;">Metro cores</div><div style="font-size:11.5px;color:#3a3b34;margin-top:3px;">named city counties to exclude. TX 16 · NY 10 · AL 9</div></div>
+      </div>
+      <div class="cap">Only one hard floor survives the whole engine: <b>dead</b> (pending &lt; 5). Everything else is a percentile, so it self-scales to each state.</div>
+    </div>
+    <div class="def" style="margin-top:6px;"><div class="l">How each knob gets set · data-driven, then confirmed</div>
+      <div style="display:grid;gap:8px;margin-top:8px;">
+        <div style="background:#fff;border:1px solid var(--line);border-left:3px solid #2D5A3D;border-radius:6px;padding:9px 12px;font-size:13.5px;color:#34352d;line-height:1.5;"><b style="font-family:Georgia;color:#173f26;">Band</b> — pull turnover by acre band for the state, see which bands actually move, set those as the product window. <em>Data-driven, not guessed.</em></div>
+        <div style="background:#fff;border:1px solid var(--line);border-left:3px solid #4a7256;border-radius:6px;padding:9px 12px;font-size:13.5px;color:#34352d;line-height:1.5;"><b style="font-family:Georgia;color:#173f26;">Gate %</b> — how top-heavy the state is: <b>~.15</b> typical (SC), <b>.20</b> where a few giants/metros dominate (TX, AL).</div>
+        <div style="background:#fff;border:1px solid var(--line);border-left:3px solid #C4A22F;border-radius:6px;padding:9px 12px;font-size:13.5px;color:#34352d;line-height:1.5;"><b style="font-family:Georgia;color:#173f26;">Peak &amp; width</b> — defaults to <b>30 / 20</b> (peak at the 30th percentile of crowding, width 20). Held there in practice (AL, NY); moved by eye only if a state's spread clearly calls for it.</div>
+        <div style="background:#fff;border:1px solid var(--line);border-left:3px solid #A8901F;border-radius:6px;padding:9px 12px;font-size:13.5px;color:#34352d;line-height:1.5;"><b style="font-family:Georgia;color:#173f26;">Metro cores</b> — hand-list the named metro-core counties for the state (TX 16, NY 10, AL 9, SC none).</div>
+      </div>
+    </div>
+    <div class="lede">
+      <div class="blk"><h3>Set the band first</h3><p>The band that trades best is <em>not</em> universal — Illinois's mover is 1–10 acres, others sit higher. Pull turnover by acre band for the new state and let the data pick the product <em>before</em> you score a single county. Get the band wrong and every tier above it is wrong.</p></div>
+      <div class="blk"><h3>Giants are state-specific</h3><p>What counts as a "too-big" county isn't fixed — it's the top slice by pending count for <em>that</em> state, plus its named metro cores. Most states sit near a .15 cut; a few top-heavy ones throw back .20. Set the gate % and the core list from the state before you run, not from a default.</p></div>
+      <div class="decision"><div class="l">The decision it drives</div><p>Same math, per-state dials. Set band, giants, peak and width for the state <b>before</b> you run it — never on autopilot. Band and giants do the real work; peak/width hold at 30/20 unless the spread clearly says otherwise.</p></div>
+    </div>
+    <div class="pager"><button onclick="go(10)">← Prev</button><button onclick="go(12)">Next: The raw data →</button></div>
+  </section>
+  <!-- 14 raw data -->
+  <section class="sec">
+    <div class="eyebrow">Reference 13 · the data lineage</div>
+    <h1 class="t">The raw data we collect</h1>
+    <div class="thesis">We <em>collect</em> a short list; the engine computes the rest. This is the full lineage — every raw column, where it comes from, and which pillar it feeds. Nothing in the score appears here that isn't traced to a named input.</div>
+    <div class="def"><div class="l">Two files in, one product band</div><p>Every run takes two files — a <b>listing pull</b> (Redfin, via the Cheerio scraper, broken out by acre band) and a <b>parcel-count file</b> (county GIS / assessor, by the same bands) — plus a per-state <b>product band</b> and <b>metro-core</b> list. Every number below is summed over the product band — with one exception: <b>Median DOM, which the pull provides county-wide only.</b></p></div>
+    <div class="tblwrap">
+    <table class="ref">
+      <thead><tr><th style="width:20%;">Raw input</th><th style="width:30%;">What it is</th><th style="width:16%;">Source</th><th style="width:34%;">Feeds</th></tr></thead>
+      <tbody>
+        <tr><td class="nm">County, State</td><td>Identity of the row.</td><td>listing pull</td><td>Grouping; join key to the parcel file.</td></tr>
+        <tr><td class="nm">For Sale <span style="color:#6f7268;font-weight:normal;">(+ by band)</span></td><td>Active listings on market.</td><td>listing pull</td><td><b>Bite</b> (denominator); product-band selection.</td></tr>
+        <tr><td class="nm">Pending <span style="color:#6f7268;font-weight:normal;">(+ by band)</span></td><td>Listings under contract now.</td><td>listing pull</td><td><b>Zone</b> (saturation numerator); <b>Bite</b> (numerator); <b>gate</b> (pending count).</td></tr>
+        <tr><td class="nm">Total Sold 12mo <span style="color:#6f7268;font-weight:normal;">(+ by band)</span></td><td>Closed sales, trailing 12 months.</td><td>listing pull</td><td><b>Liquidity</b> (volume + turnover); <b>thin</b> flag; band selection.</td></tr>
+        <tr class="hl"><td class="nm">Median DOM to Buyer <span class="bdg need">county-level · needs by-band</span></td><td>Median days a listing sits before going pending. <b>The only metric not broken out by acre band.</b></td><td>listing pull</td><td><b>Exit</b>; <b>no-data</b> gate.</td></tr>
+        <tr><td class="nm">Parcels <span style="color:#6f7268;font-weight:normal;">(by band)</span></td><td>Total parcels that exist, by acre band.</td><td>parcel file</td><td><b>Zone</b> (saturation denominator); <b>Liquidity</b> (turnover denominator).</td></tr>
+        <tr><td class="nm">Metro cores</td><td>Named metro-core counties, per state.</td><td>per-state config</td><td><b>gate</b> (too-big, metro).</td></tr>
+        <tr><td class="nm">Product band</td><td>The acre range we treat as our product.</td><td>config / turnover</td><td>Defines which bands are summed into <b>every</b> pillar.</td></tr>
+        <tr><td class="nm">County Bite Rate <span class="bdg park">provided</span></td><td>The pull's own blended bite.</td><td>listing pull</td><td>Sanity check only — we recompute bite per band.</td></tr>
+        <tr><td class="nm">Months of Supply <span class="bdg park">provided</span></td><td>The pull's own supply figure.</td><td>listing pull</td><td>Reference only — not scored directly.</td></tr>
+        <tr class="hl"><td class="nm">Sold by time-window <span class="bdg need">needs · non-overlapping</span></td><td>The pull's current pace columns (3/6mo) <b>overlap</b>, so they can't show acceleration. Momentum needs sold at <b>distinct 3mo / 6mo / 1yr / 2yr</b> windows.</td><td>listing pull (new)</td><td><b>Momentum</b> — the future 5th pillar (parked at 0%).</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="def" style="margin-top:18px;"><div class="l">Derived atoms (computed, never collected)</div><p><code>saturation</code> → <code>satpct</code> → <code>zone</code> · <code>turnover</code> → <code>liquidity</code> · <code>raw_bite</code> → <code>trust</code> → <code>adj_bite</code> → <code>bitepct</code> · <code>exit</code> · <code>score</code> → <code>tier</code>. Each is defined in its pillar chapter; all percentiles are taken across the playable middle.</p></div>
+    <div class="lede">
+      <div class="blk"><h3>Two rules that make data trustworthy</h3><p><b>Per band</b> — every listing number tagged by acre size (the one gap: <b>DOM is still county-level</b> — see below). <b>Same way, every time</b> — one ruler, so numbers compare across counties and across pulls.</p></div>
+      <div class="blk"><h3>What we don't have yet</h3><p><b>DOM by acre band</b> — the pull gives DOM county-wide only, so Exit isn't band-filtered yet. <b>Momentum data</b> — sold at clean, non-overlapping 3mo/6mo/1yr/2yr windows to bring the <b>5th pillar</b> online (today's pace columns overlap; the 2-year cancels seasonality). <b>No prices</b> — sold-to-list isn't in the score. Deeper still: deeds, competitor saturation, our own deal outcomes.</p></div>
+      <div class="decision"><div class="l">The decision it drives</div><p>Nail these inputs, per band, on a cadence, and the whole engine runs on top. This is the one-page spec we hand Art for any new state.</p></div>
+    </div>
+    <div class="pager"><button onclick="go(11)">← Prev</button><button onclick="go(13)">Next: Floors &amp; ceilings →</button></div>
+  </section>
+
+  <!-- 15 floors & ceilings -->
+  <section class="sec">
+    <div class="eyebrow">Reference 14 · floors &amp; ceilings</div>
+    <h1 class="t">Floors &amp; ceilings</h1>
+    <div class="thesis">Every hard cutoff in the engine, in one place — value, what it does, why it exists, and whether it's live. This is the page you reread to pick the engine back up cold, without trusting memory.</div>
+    <div class="tblwrap">
+    <table class="ref">
+      <thead><tr><th style="width:20%;">Cutoff</th><th style="width:20%;">Value</th><th style="width:46%;">What it does &amp; why</th><th style="width:14%;">Status</th></tr></thead>
+      <tbody>
+        <tr><td colspan="4" class="grpband">The gate</td></tr>
+        <tr><td class="nm">Dead floor</td><td><code>pending &lt; 5</code></td><td>Tags a county <b>dead</b>, excluded from scoring. Under 5 active buyers proves no market and makes the saturation rate noise. <em>(Was ≤2; raised.)</em></td><td><span class="bdg act">active</span></td></tr>
+        <tr><td class="nm">Too-big cut</td><td>top <code>gate_pct</code> by pending count</td><td>Tags a county <b>too big</b>. Already crowded and too large for our position to matter. By <em>count</em>, not the rate the zone uses. Rank cut, so ties can split. <em>(SC .15 · TX/AL .20.)</em></td><td><span class="bdg act">active</span></td></tr>
+        <tr><td class="nm">Metro-core cut</td><td>named counties</td><td>Tags metro cores <b>too big</b> — institutional turf, not our game. Per-state list.</td><td><span class="bdg act">active</span></td></tr>
+        <tr><td class="nm">No-data park</td><td>missing DOM or parcels</td><td>Excludes a county we can't score for lack of inputs.</td><td><span class="bdg act">active</span></td></tr>
+        <tr><td colspan="4" class="grpband">Pillar 1 · Pending → zone</td></tr>
+        <tr><td class="nm">Zone peak</td><td><code>30th pct</code> default</td><td>Center of the saturation hump. Left of center = wholesale bias toward uncrowded-but-alive.</td><td><span class="bdg act">active · tunable</span></td></tr>
+        <tr><td class="nm">Zone width (σ)</td><td><code>20</code> default</td><td>How fast the score falls off the peak. Wider = more forgiving.</td><td><span class="bdg act">active · tunable</span></td></tr>
+        <tr><td colspan="4" class="grpband">Pillar 3 · Bite</td></tr>
+        <tr><td class="nm">Bite cap</td><td><code>raw_bite ≤ 1.0</code></td><td>A county can't be more than fully bitten; caps at 100%.</td><td><span class="bdg act">active</span></td></tr>
+        <tr><td class="nm">Bite trust shrink</td><td><code>fs ÷ (fs+median_fs)</code></td><td>Pulls thin-listing counties toward the median bite so small counts can't fake heat.</td><td><span class="bdg act">active</span></td></tr>
+        <tr><td colspan="4" class="grpband">Score &amp; tiers</td></tr>
+        <tr><td class="nm">Pillar weights</td><td><code>50 / 25 / 15 / 10</code></td><td>Zone · liquidity · bite · exit. The buy-side (zone) dominates by design.</td><td><span class="bdg act">active</span></td></tr>
+        <tr><td class="nm">Tier cuts</td><td><code>20 / 30 / 30 / 20%</code></td><td>By score rank within the middle → Tier 1–4. <b>This is the map's fill colour</b> (deep-green → clay).</td><td><span class="bdg act">active</span></td></tr>
+        <tr><td class="nm">Thin flag</td><td>bottom <code>20%</code> by sold</td><td>Low-confidence flag — few transactions, trust the number less. Not a tier.</td><td><span class="bdg act">active</span></td></tr>
+        <tr><td class="nm">Momentum weight</td><td><code>0%</code> · <span style="color:#9a6a14;font-weight:bold;">future 5th pillar</span></td><td>Contributes nothing today. One snapshot can't measure acceleration; the pull's pace columns overlap and are unreliable. Comes online as the <b>5th pillar</b> once we have sold at non-overlapping 3mo/6mo/1yr/2yr windows (2-year cancels seasonality); the four weights then rebalance.</td><td><span class="bdg park">parked</span></td></tr>
+        <tr><td colspan="4" class="grpband">Tuning (per state)</td></tr>
+        <tr><td class="nm">Band default</td><td><code>1 acre and up</code></td><td>Sub-1-acre HOA lots are dropped by default; the product band is then set per state from turnover (IL 1–10, etc.). Shapes three pillars and the gate — not Exit, since DOM stays county-level.</td><td><span class="bdg act">active · tunable</span></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="lede">
+      <div class="blk"><h3>One floor, everything else relative</h3><p>Strip it all back and only <em>one</em> absolute cutoff survives: a county is <b>dead</b> under 5 pendings. Every other number is a percentile inside the playable middle, so the engine self-scales to any state without retuning.</p></div>
+      <div class="blk"><h3>How to read the status</h3><p><b>active</b> = live and applied · <b>tunable</b> = a per-state knob (peak, width, gate %, band) · <b>parked</b> = built but switched off (momentum, the 5th pillar). Anything not on this page isn't a cutoff.</p></div>
+      <div class="decision"><div class="l">The decision it drives</div><p>This page is the single source of truth for every cutoff. Change a number here first, with a reason and a status — then change the code. Nothing in the engine should rely on memory.</p></div>
+    </div>
+    <div class="pager"><button onclick="go(12)">← Prev</button><button onclick="go(0)">↺ Back to the start</button></div>
   </section>
 
   </main>
 </div>
-
 <script>
 const C={green:'#173f26',forest:'#2D5A3D',moss:'#4a7256',gold:'#C4A22F',dgold:'#A8901F',cream:'#F5F0E1',ink:'#23241f',mut:'#6f7268',line:'#e0dcce'};
 
-/* ---------- nav ---------- */
+/* nav */
 const secs=[...document.querySelectorAll('.sec')], links=[...document.querySelectorAll('#nav a')];
 function go(i){
   secs.forEach((s,j)=>s.classList.toggle('on',j===i));
-  links.forEach((a,j)=>a.classList.toggle('on',+a.dataset.s===i));
+  links.forEach((a)=>a.classList.toggle('on',+a.dataset.s===i));
   document.getElementById('main').scrollTo({top:0,behavior:'instant'});
   window.scrollTo({top:0});
   build(i);
 }
 links.forEach(a=>a.addEventListener('click',()=>go(+a.dataset.s)));
 
-/* ---------- F3: acre band toggle ---------- */
-const bandData=[['<1 ac',38,'#cfc9b6'],['1–5',14,'#bcd0b4'],['5–10',7,'#8fb389'],['10–20',5,'#5c8a63'],['20–40',4,'#3d6b46'],['40+',32,'#cfc9b6']];
-// share of parcels (McCormick-like): tiny lots dominate; our band (5-40) is the green slice
+/* 03 acre band */
+const bandData=[['&lt;1 ac',38,'#cfc9b6'],['1–5',14,'#bcd0b4'],['5–10',7,'#8fb389'],['10–20',5,'#5c8a63'],['20–40',4,'#3d6b46'],['40+',32,'#cfc9b6']];
 function drawBand(mode){
   const W=620,H=180;
   if(mode==='blend'){
     return `<svg viewBox="0 0 ${W} ${H}"><rect x="60" y="60" width="500" height="56" rx="6" fill="#b9b29a"/>
       <text x="310" y="94" text-anchor="middle" font-family="Georgia" font-size="15" font-weight="bold" fill="#fff">"The county" — one slow, averaged blob</text>
-      <text x="310" y="150" text-anchor="middle" font-family="Helvetica" font-size="12.5" fill="#8a1c12" font-weight="bold">Looks overstocked → you skip it. But that's the tiny lots dragging it down.</text></svg>`;
+      <text x="310" y="150" text-anchor="middle" font-family="Helvetica" font-size="12.5" fill="#8a1c12" font-weight="bold">Looks overstocked, so you skip it. But that's the tiny lots dragging it down.</text></svg>`;
   }
   let x=60, parts='';
   const total=bandData.reduce((s,d)=>s+d[1],0), scale=500/total;
@@ -397,8 +609,8 @@ function drawBand(mode){
     x+=w;
   });
   return `<svg viewBox="0 0 ${W} ${H}">${parts}
-    <text x="310" y="40" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold" fill="#173f26">Split by acre size — our product (5–40) is outlined in gold</text>
-    <text x="310" y="150" text-anchor="middle" font-family="Helvetica" font-size="12.5" fill="#173f26" font-weight="bold">The 5–40 slice can be healthy even when the county average looks dead.</text></svg>`;
+    <text x="310" y="40" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold" fill="#173f26">Split by acre size — our product band is outlined in gold</text>
+    <text x="310" y="150" text-anchor="middle" font-family="Helvetica" font-size="12.5" fill="#173f26" font-weight="bold">The product slice can be healthy even when the county average looks dead.</text></svg>`;
 }
 function initBand(){
   const host=document.getElementById('bandViz'); if(!host) return;
@@ -408,67 +620,38 @@ function initBand(){
     host.innerHTML=drawBand(b.dataset.v);
     document.getElementById('bandCap').textContent = b.dataset.v==='blend'
       ? 'McCormick County, SC — 67% of its parcels are tiny sub-1-acre lots. The blended view makes the whole county look slow.'
-      : 'The same county, split by acre band. The gold-outlined 5–40 slice is our product — judge that, not the blob.';
+      : 'The same county, split by acre band. The gold-outlined product slice is what we trade — judge that, not the blob.';
   });
 }
 
-/* ---------- F4: momentum staircase ---------- */
-function drawMom(mode){
-  const rates = mode==='up' ? [6,7.5,10] : [11,8,5]; // 12mo, 6mo, 3mo monthly rate
-  const labels=['12-mo pace','6-mo pace','3-mo (recent)'];
-  const W=620,H=210, base=170, bw=120, gap=40, maxR=12;
-  let bars='';
-  rates.forEach((r,i)=>{
-    const h=r/maxR*120, x=70+i*(bw+gap), y=base-h;
-    const col = mode==='up' ? (i===2?C.gold:C.moss) : (i===2?'#b06a2a':'#c9a86a');
-    bars+=`<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="4" fill="${col}"/>
-      <text x="${x+bw/2}" y="${base+18}" text-anchor="middle" font-size="11.5" font-family="Helvetica" fill="#6f7268">${labels[i]}</text>
-      <text x="${x+bw/2}" y="${y-7}" text-anchor="middle" font-size="12" font-family="Georgia" font-weight="bold" fill="#173f26">${r}/mo</text>`;
-  });
-  const verdict = mode==='up' ? ['↑ ACCELERATING','#173f26','recent pace beats the year — heating up, get in early']
-                              : ['↓ COOLING','#8a1c12','recent pace below the year — the party may be ending'];
-  return `<svg viewBox="0 0 ${W} ${H}">${bars}
-    <line x1="50" y1="${base}" x2="570" y2="${base}" stroke="#e0dcce" stroke-width="2"/>
-    <text x="310" y="28" text-anchor="middle" font-family="Georgia" font-size="15" font-weight="bold" fill="${verdict[1]}">${verdict[0]}</text></svg>
-    <p style="text-align:center;font-size:12.5px;color:${verdict[1]};font-weight:bold;margin-top:-6px;">${verdict[2]}</p>`;
+/* 06 optimal-zone curve */
+function zoneScore(p){const pk=30,sg=20;return 100*Math.exp(-((p-pk)*(p-pk))/(2*sg*sg));}
+function drawZone(p){
+  const L=64,R=620,T=36,B=210;
+  const x=v=>L+(R-L)*v/100, y=s=>B-(B-T)*s/100;
+  let d=''; for(let v=0;v<=100;v++){ d+=(v?'L':'M')+x(v).toFixed(1)+','+y(zoneScore(v)).toFixed(1)+' '; }
+  const lab = p>=68?['CROWDED','#8a1c12','margin already bid away'] : (p<=12?['QUIET','#5a6b74','no proof of an exit'] : ['OPTIMAL','#173f26','uncrowded but alive']);
+  const sc=zoneScore(p);
+  return `<svg viewBox="0 0 680 300">
+    <rect x="${x(0)}" y="${T}" width="${x(12)-x(0)}" height="${B-T}" fill="#5a6b74" opacity=".08"/>
+    <rect x="${x(12)}" y="${T}" width="${x(68)-x(12)}" height="${B-T}" fill="#2D5A3D" opacity=".08"/>
+    <rect x="${x(68)}" y="${T}" width="${x(100)-x(68)}" height="${B-T}" fill="#8a1c12" opacity=".08"/>
+    <path d="${d}" fill="none" stroke="#2D5A3D" stroke-width="3"/>
+    <line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#e0dcce" stroke-width="2"/>
+    <line x1="${x(p)}" y1="${T}" x2="${x(p)}" y2="${B}" stroke="${lab[1]}" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <circle cx="${x(p)}" cy="${y(sc)}" r="7" fill="${lab[1]}" stroke="#fff" stroke-width="2"/>
+    <text x="${x(p)}" y="${y(sc)-14}" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold" fill="${lab[1]}">${lab[0]}</text>
+    <text x="${x(6)}" y="${B+18}" text-anchor="middle" font-size="10.5" fill="#5a6b74" font-weight="bold">QUIET</text>
+    <text x="${x(40)}" y="${B+18}" text-anchor="middle" font-size="10.5" fill="#173f26" font-weight="bold">OPTIMAL</text>
+    <text x="${x(85)}" y="${B+18}" text-anchor="middle" font-size="10.5" fill="#8a1c12" font-weight="bold">CROWDED</text>
+    <text x="${L}" y="${B+38}" font-size="11" fill="#6f7268">fewer wholesalers, cheaper land</text>
+    <text x="${R}" y="${B+38}" text-anchor="end" font-size="11" fill="#6f7268">more competition, bid up</text>
+  </svg>
+  <p style="text-align:center;font-family:Georgia;font-size:14px;color:#173f26;margin-top:-2px;">Crowding percentile <b>${p}</b> → zone score <b style="color:${lab[1]};">${Math.round(sc)}</b> · <span style="color:${lab[1]};font-weight:bold;">${lab[2]}</span></p>`;
 }
-function initMom(){
-  const host=document.getElementById('momViz'); if(!host) return;
-  host.innerHTML=drawMom('up');
-  document.querySelectorAll('#momToggle button').forEach(b=>b.onclick=()=>{
-    document.querySelectorAll('#momToggle button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
-    host.innerHTML=drawMom(b.dataset.v);
-  });
-}
+function initZone(){ const r=document.getElementById('zoneRange'); if(!r) return; const render=()=>document.getElementById('zoneViz').innerHTML=drawZone(+r.value); r.oninput=render; render(); }
 
-/* ---------- F5: tier/cap slider ---------- */
-function tierOf(s){return s>=60?'A':s>=30?'B':s>=12?'C':s>=5?'D':'F';}
-function tierMeta(t){return {A:['Open water','full machine',C.green],B:['Fishable','smaller bets',C.forest],C:['Belt water','patience · seller-finance',C.gold],D:['Puddle','reactive only',C.dgold],F:['Dry','no proof of a market','#9a9a9a']}[t];}
-function drawTier(){
-  const s=+document.getElementById('tierRange').value, t=tierOf(s), m=tierMeta(t), cap=(t==='A'||t==='B'||t==='C')?Math.max(1,Math.floor(s*0.10)):0;
-  const fill=Math.min(1, s/120);
-  const W=620,H=150;
-  return `<svg viewBox="0 0 ${W} ${H}">
-    <ellipse cx="150" cy="80" rx="110" ry="50" fill="#eee8d6"/>
-    <clipPath id="pc"><ellipse cx="150" cy="80" rx="110" ry="50"/></clipPath>
-    <rect x="40" y="${130-100*fill}" width="220" height="${100*fill}" fill="${m[2]}" clip-path="url(#pc)" opacity=".88"/>
-    <ellipse cx="150" cy="80" rx="110" ry="50" fill="none" stroke="#A8901F" stroke-width="2"/>
-    <text x="150" y="78" text-anchor="middle" font-family="Georgia" font-size="30" font-weight="bold" fill="#fff" style="paint-order:stroke;stroke:#173f26;stroke-width:3px;">${t}</text>
-    <text x="150" y="98" text-anchor="middle" font-size="11" fill="#fff" style="paint-order:stroke;stroke:#173f26;stroke-width:2px;">${m[0]}</text>
-    <g font-family="Georgia">
-      <text x="330" y="55" font-size="14" fill="#6f7268" font-family="Helvetica">Annual sold (5–40 ac)</text>
-      <text x="330" y="86" font-size="30" font-weight="bold" fill="#173f26">${s}<tspan font-size="15" fill="#6f7268"> / yr</tspan></text>
-      <text x="330" y="115" font-size="14" fill="#6f7268" font-family="Helvetica">Position cap (10%): <tspan font-family="Georgia" font-size="20" font-weight="bold" fill="#A8901F">${cap||'—'}</tspan> <tspan font-size="12" fill="#6f7268" font-family="Helvetica">listings max</tspan></text>
-      <text x="330" y="138" font-size="12.5" fill="${m[2]}" font-weight="bold" font-family="Helvetica">Playbook: ${m[1]}</text>
-    </g></svg>`;
-}
-function initTier(){
-  const r=document.getElementById('tierRange'); if(!r) return;
-  const render=()=>document.getElementById('tierViz').innerHTML=drawTier();
-  r.oninput=render; render();
-}
-
-/* ---------- F6: exit trap ---------- */
+/* 08 bite trap */
 let trapState=0;
 function drawTrap(revealed){
   const cards=[
@@ -481,7 +664,7 @@ function drawTrap(revealed){
              : `<div style="margin-top:10px;padding:8px;border-radius:6px;background:#e6efe8;color:#173f26;font-weight:bold;font-size:13px;text-align:center;">✓ THE REAL BUY — lower bite, but land actually moves and exits fast.</div>`;
     return `<div style="border:2px solid ${revealed?(c.trap?'#d8a59c':'#9cc2a8'):C.line};border-radius:10px;padding:16px;background:#fff;transition:.3s;">
       <div style="font-family:Georgia;font-size:18px;font-weight:bold;color:${C.green};margin-bottom:10px;">${c.n}</div>
-      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f0ece0;"><span style="color:${C.mut};font-size:13px;">Bite rate (demand)</span><span class="kpi" style="font-size:16px;color:${c.biteHot?C.dgold:C.mut};">${c.bite} ${c.biteHot?'🔥':''}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f0ece0;"><span style="color:${C.mut};font-size:13px;">Bite (demand pressure)</span><span class="kpi" style="font-size:16px;color:${c.biteHot?C.dgold:C.mut};">${c.bite} ${c.biteHot?'🔥':''}</span></div>
       <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #f0ece0;"><span style="color:${C.mut};font-size:13px;">Turnover (liquidity)</span><span class="kpi" style="font-size:16px;color:${C.green};">${c.turn}</span></div>
       <div style="display:flex;justify-content:space-between;padding:5px 0;"><span style="color:${C.mut};font-size:13px;">Days on market (exit)</span><span class="kpi" style="font-size:16px;color:${C.green};">${c.dom}</span></div>
       ${verdict}</div>`;
@@ -494,78 +677,57 @@ function initTrap(){
   btn.onclick=()=>{ trapState^=1; host.innerHTML=drawTrap(trapState); btn.textContent=trapState?'Hide':'Reveal the trap →'; };
 }
 
-/* ---------- F8: heat ladder ---------- */
-const rungs=[
-  ['BLAZING','Sell at retail','#8a1c12','list inventory here · don\u2019t mail'],
-  ['HOT','Harvest','#b5621f','sell into it · no new entry'],
-  ['WARM','Buy window','#A8901F','mail here IF rising + engine'],
-  ['COOL','Flip water','#2D5A3D','velocity flips · normal margins'],
-  ['COLD','Arbitrage belt','#5a6b74','structure plays · ~40¢ · seller-finance'],
-  ['FROZEN','Skip','#8a8a8a','dead · no spend']
+/* 10 size gate */
+const gateData=[
+  {v:2,k:'empty'},{v:3,k:'empty'},{v:4,k:'empty'},
+  {v:9,k:'mid'},{v:13,k:'mid'},{v:18,k:'mid'},{v:24,k:'mid'},{v:31,k:'mid'},{v:39,k:'mid'},{v:48,k:'mid'},{v:59,k:'mid'},{v:72,k:'mid'},
+  {v:130,k:'giant'},{v:175,k:'giant'},{v:230,k:'metro'}
 ];
-function initLadder(){
-  const host=document.getElementById('ladderViz'); if(!host) return;
-  let h=`<div style="display:flex;gap:20px;align-items:stretch;">
-    <div style="display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:6px 0;font-size:11px;color:${C.mut};font-weight:bold;">
-      <div style="color:#8a1c12;">▲ SELL</div><div style="writing-mode:vertical-rl;color:${C.mut};font-size:10px;letter-spacing:1px;">inventory flows up</div><div style="color:#173f26;">BUY ▼</div>
-    </div><div style="flex:1;">`;
-  rungs.forEach((r,i)=>{
-    const w=92-i*5;
-    h+=`<div class="rung" data-i="${i}" style="margin:5px auto;width:${w}%;background:${r[2]};color:#fff;border-radius:7px;padding:11px 16px;display:flex;justify-content:space-between;align-items:center;cursor:default;transition:.2s;">
-      <span style="font-family:Georgia;font-weight:bold;font-size:15px;letter-spacing:.5px;">${r[0]}</span>
-      <span style="font-size:12px;opacity:.95;">${r[1]}</span></div>`;
+const gateTierPat=['#5DA873','#1C5E36','#E6BC42','#1C5E36','#5DA873','#DD8A77','#1C5E36','#5DA873','#E6BC42','#1C5E36','#5DA873','#E6BC42'];
+function drawGate(mode){
+  const L=60,R=620,B=150,maxv=230;
+  const xs=v=>L+(R-L)*Math.sqrt(v)/Math.sqrt(maxv);
+  let s=`<svg viewBox="0 0 680 230">`;
+  s+=`<line x1="${L}" y1="${B}" x2="${R}" y2="${B}" stroke="#e0dcce" stroke-width="2"/>`;
+  s+=`<text x="${L}" y="${B+34}" font-size="11" fill="#6f7268">fewer buyers pending</text><text x="${R}" y="${B+34}" text-anchor="end" font-size="11" fill="#6f7268">more pending / metro</text>`;
+  if(mode==='raw'){
+    gateData.forEach(d=>{ s+=`<circle cx="${xs(d.v).toFixed(1)}" cy="${B-24}" r="9" fill="#2D5A3D" opacity=".55"/>`; });
+    s+=`<text x="${xs(3).toFixed(1)}" y="40" text-anchor="middle" font-size="10.5" fill="#8a8a8a">empties (&lt;5)</text>`;
+    s+=`<text x="${xs(175).toFixed(1)}" y="40" text-anchor="middle" font-size="10.5" fill="#8a1c12">giants &amp; metro</text>`;
+    s+=`<text x="${xs(31).toFixed(1)}" y="40" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#173f26">every county, by pending volume</text>`;
+  } else {
+    let mi=0;
+    gateData.forEach(d=>{
+      const cx=xs(d.v).toFixed(1);
+      if(d.k==='empty'){ s+=`<circle cx="${cx}" cy="${B-24}" r="8" fill="#cbcbcb"/><text x="${cx}" y="${B-4}" text-anchor="middle" font-size="10" fill="#9a9a9a">✕</text>`; }
+      else if(d.k==='giant'||d.k==='metro'){ s+=`<circle cx="${cx}" cy="${B-24}" r="11" fill="#8B1A1A"/><text x="${cx}" y="${B-2}" text-anchor="middle" font-size="10" fill="#8B1A1A">✕</text>`; }
+      else { s+=`<circle cx="${cx}" cy="${B-24}" r="10" fill="${gateTierPat[mi%gateTierPat.length]}"/>`; mi++; }
+    });
+    s+=`<text x="${xs(3).toFixed(1)}" y="40" text-anchor="middle" font-size="10.5" fill="#9a9a9a">removed</text>`;
+    s+=`<text x="${xs(175).toFixed(1)}" y="40" text-anchor="middle" font-size="10.5" fill="#8B1A1A">removed</text>`;
+    s+=`<text x="${xs(31).toFixed(1)}" y="40" text-anchor="middle" font-family="Georgia" font-size="13" font-weight="bold" fill="#173f26">playable middle — regraded into tiers</text>`;
+  }
+  s+=`</svg>`;
+  return s;
+}
+function initGate(){
+  const host=document.getElementById('gateViz'); if(!host) return;
+  host.innerHTML=drawGate('raw');
+  document.querySelectorAll('#gateToggle button').forEach(b=>b.onclick=()=>{
+    document.querySelectorAll('#gateToggle button').forEach(x=>x.classList.remove('on')); b.classList.add('on');
+    host.innerHTML=drawGate(b.dataset.v);
+    document.getElementById('gateCap').textContent = b.dataset.v==='raw'
+      ? 'Every county in the state, lined up by how many buyers are pending. Giants pile up on the right, empties on the left.'
+      : 'Giants and empties thrown back; the playable middle is regraded against itself — the colors describe only the counties we can actually fish.';
   });
-  h+=`</div></div><div id="rungHint" style="text-align:center;margin-top:12px;font-size:13px;color:${C.green};font-weight:bold;min-height:18px;font-family:Georgia;">Hover a rung to see its play.</div>`;
-  host.innerHTML=h;
-  host.querySelectorAll('.rung').forEach(el=>{
-    el.onmouseenter=()=>{ el.style.transform='scale(1.03)'; document.getElementById('rungHint').textContent=rungs[+el.dataset.i][0]+' — '+rungs[+el.dataset.i][3]; };
-    el.onmouseleave=()=>{ el.style.transform='none'; };
-  });
 }
 
-/* ---------- F10: workflow ---------- */
-function initFlow(){
-  const host=document.getElementById('flowViz'); if(!host) return;
-  const steps=[['1','Lock the acre band'],['2','Pull data, per band'],['3','Heat Ladder: sell/buy/skip'],['4','Score & rank the buys'],['5','Exit safety-check'],['6','Confirm with deeds'],['7','Pilot 1–2 parcels'],['8','Scale or kill'],['9','Refresh & repeat']];
-  host.innerHTML=`<div style="display:flex;flex-wrap:wrap;gap:9px;justify-content:center;">`+steps.map((s,i)=>
-    `<div style="display:flex;align-items:center;gap:9px;">
-      <div style="background:#fff;border:1.5px solid ${C.line};border-left:4px solid ${C.gold};border-radius:7px;padding:9px 13px;min-width:135px;">
-        <span style="font-family:Georgia;font-weight:bold;color:${C.gold};font-size:14px;">${s[0]}</span>
-        <span style="font-size:12.5px;color:${C.ink};margin-left:6px;">${s[1]}</span></div>
-      ${i<steps.length-1 && (i+1)%3!==0 ? `<span style="color:${C.dgold};font-weight:bold;">→</span>`:''}
-    </div>`+((i+1)%3===0&&i<steps.length-1?`<div style="flex-basis:100%;height:0;"></div>`:'')
-  ).join('')+`</div>`;
-}
-
-/* ---------- F11: data layers ---------- */
-function initDataViz(){
-  const host=document.getElementById('dataViz'); if(!host) return;
-  const inputs=['Active for-sale','Pending','Sold (4 windows)','Median DOM','Sold + list price','Parcels by band','Engine'];
-  const dials=['Bite / throughput','Turnover','Months of supply','Sold pace','Depth tier + cap','Sold-to-list','Heat band'];
-  const decide=['Sell · list here','Buy · ranked','Skip'];
-  const col=(title,items,bg,accent)=>`<div style="flex:1;background:${bg};border-radius:10px;padding:16px;">
-    <div style="font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:${accent};font-weight:bold;margin-bottom:10px;">${title}</div>`+
-    items.map(t=>`<div style="background:#fff;border-radius:5px;padding:7px 10px;margin-bottom:6px;font-size:12.5px;color:${C.ink};border-left:3px solid ${accent};">${t}</div>`).join('')+`</div>`;
-  host.innerHTML=`<div style="display:flex;gap:14px;align-items:flex-start;">
-    ${col('1 · Collect (raw)',inputs,'#fff','#A8901F')}
-    <div style="align-self:center;color:${C.dgold};font-size:22px;font-weight:bold;">→</div>
-    ${col('2 · Compute (dials)',dials,'#f6f2e6','#2D5A3D')}
-    <div style="align-self:center;color:${C.dgold};font-size:22px;font-weight:bold;">→</div>
-    ${col('3 · Decide',decide,'#173f26','#C4A22F')}
-  </div>`;
-  // make decide column text light
-  host.querySelectorAll('div[style*="173f26"] > div[style*="background:#fff"]').forEach(()=>{});
-}
-
-/* ---------- build dispatcher ---------- */
+/* build dispatcher */
 function build(i){
   if(i===2) initBand();
-  if(i===3) initMom();
-  if(i===4) initTier();
-  if(i===5) initTrap();
-  if(i===7) initLadder();
-  if(i===9) initFlow();
-  if(i===10) initDataViz();
+  if(i===5) initZone();
+  if(i===7) initTrap();
+  if(i===9) initGate();
 }
 build(0);
 </script>
